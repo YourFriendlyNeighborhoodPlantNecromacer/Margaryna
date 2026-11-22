@@ -54,13 +54,22 @@ OBJECTS_DIR   = ./
 
 SOURCES       = ../../MyWindow.cpp \
 		../../main.cpp \
+		../../qtUtility/inputContext/InputContext.cpp \
+		../../qtUtility/layer/layer.cpp \
+		../../qtUtility/point/point.cpp \
 		../../tools/ToolFunctions.cpp \
+		../../tools/draw/BrushTool.cpp \
 		../../tools/fill/BucketTool.cpp \
 		../../tools/shape/CircleOvalTool.cpp \
+		../../tools/shape/CurvedLineTool.cpp \
+		../../tools/shape/EqualsidedPolygonTool.cpp \
 		../../tools/shape/LineTool.cpp \
 		../../tools/draw/PenTool.cpp \
+		../../tools/shape/PolygonTool.cpp \
+		../../tools/shape/SquareRectangleTool.cpp \
 		../../widgets/AppSettings/AppSettings.cpp \
 		../../widgets/LabeledSlider/LabeledSlider.cpp \
+		../../widgets/LayerTab/LayerTab.cpp \
 		../../widgets/ToolSettings/ToolSettings.cpp \
 		../../widgets/ToolTab/ToolTab.cpp \
 		../../widgets/ToolsetButton/ToolsetButton.cpp moc_MyWindow.cpp \
@@ -71,13 +80,22 @@ SOURCES       = ../../MyWindow.cpp \
 		moc_ToolsetButton.cpp
 OBJECTS       = MyWindow.o \
 		main.o \
+		InputContext.o \
+		layer.o \
+		point.o \
 		ToolFunctions.o \
+		BrushTool.o \
 		BucketTool.o \
 		CircleOvalTool.o \
+		CurvedLineTool.o \
+		EqualsidedPolygonTool.o \
 		LineTool.o \
 		PenTool.o \
+		PolygonTool.o \
+		SquareRectangleTool.o \
 		AppSettings.o \
 		LabeledSlider.o \
+		LayerTab.o \
 		ToolSettings.o \
 		ToolTab.o \
 		ToolsetButton.o \
@@ -145,6 +163,7 @@ DIST          = ../../roadmap \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf \
+		../../.qmake.stash \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf \
@@ -165,26 +184,44 @@ DIST          = ../../roadmap \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exceptions.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/yacc.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/lex.prf \
-		../../../../Margaryna.pro ../../tools/ToolFunctions.h \
+		../../../../Margaryna.pro ../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
+		../../tools/ToolFunctions.h \
 		../../MyWindow.h \
 		../../tools/Tool.h \
+		../../tools/draw/BrushTool.h \
 		../../tools/fill/BucketTool.h \
 		../../tools/shape/CircleOvalTool.h \
+		../../tools/shape/CurvedLineTool.h \
+		../../tools/shape/EqualsidedPolygonTool.h \
 		../../tools/shape/LineTool.h \
 		../../tools/draw/PenTool.h \
+		../../tools/shape/PolygonTool.h \
+		../../tools/shape/SquareRectangleTool.h \
 		../../widgets/AppSettings/AppSettings.h \
 		../../widgets/LabeledSlider/LabeledSlider.h \
+		../../widgets/LayerTab/LayerTab.h \
 		../../widgets/ToolSettings/ToolSettings.h \
 		../../widgets/ToolTab/ToolTab.h \
 		../../widgets/ToolsetButton/ToolsetButton.h ../../MyWindow.cpp \
 		../../main.cpp \
+		../../qtUtility/inputContext/InputContext.cpp \
+		../../qtUtility/layer/layer.cpp \
+		../../qtUtility/point/point.cpp \
 		../../tools/ToolFunctions.cpp \
+		../../tools/draw/BrushTool.cpp \
 		../../tools/fill/BucketTool.cpp \
 		../../tools/shape/CircleOvalTool.cpp \
+		../../tools/shape/CurvedLineTool.cpp \
+		../../tools/shape/EqualsidedPolygonTool.cpp \
 		../../tools/shape/LineTool.cpp \
 		../../tools/draw/PenTool.cpp \
+		../../tools/shape/PolygonTool.cpp \
+		../../tools/shape/SquareRectangleTool.cpp \
 		../../widgets/AppSettings/AppSettings.cpp \
 		../../widgets/LabeledSlider/LabeledSlider.cpp \
+		../../widgets/LayerTab/LayerTab.cpp \
 		../../widgets/ToolSettings/ToolSettings.cpp \
 		../../widgets/ToolTab/ToolTab.cpp \
 		../../widgets/ToolsetButton/ToolsetButton.cpp
@@ -256,6 +293,7 @@ Makefile: ../../Margaryna.pro /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qm
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf \
@@ -335,6 +373,7 @@ Makefile: ../../Margaryna.pro /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qm
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/qt_config.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++/qmake.conf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_post.prf:
+.qmake.stash:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/exclusive_builds.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/toolchain.prf:
 /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/default_pre.prf:
@@ -371,8 +410,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../tools/ToolFunctions.h ../../MyWindow.h ../../tools/Tool.h ../../tools/fill/BucketTool.h ../../tools/shape/CircleOvalTool.h ../../tools/shape/LineTool.h ../../tools/draw/PenTool.h ../../widgets/AppSettings/AppSettings.h ../../widgets/LabeledSlider/LabeledSlider.h ../../widgets/ToolSettings/ToolSettings.h ../../widgets/ToolTab/ToolTab.h ../../widgets/ToolsetButton/ToolsetButton.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../MyWindow.cpp ../../main.cpp ../../tools/ToolFunctions.cpp ../../tools/fill/BucketTool.cpp ../../tools/shape/CircleOvalTool.cpp ../../tools/shape/LineTool.cpp ../../tools/draw/PenTool.cpp ../../widgets/AppSettings/AppSettings.cpp ../../widgets/LabeledSlider/LabeledSlider.cpp ../../widgets/ToolSettings/ToolSettings.cpp ../../widgets/ToolTab/ToolTab.cpp ../../widgets/ToolsetButton/ToolsetButton.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../qtUtility/inputContext/InputContext.h ../../qtUtility/layer/layer.h ../../qtUtility/point/point.h ../../tools/ToolFunctions.h ../../MyWindow.h ../../tools/Tool.h ../../tools/draw/BrushTool.h ../../tools/fill/BucketTool.h ../../tools/shape/CircleOvalTool.h ../../tools/shape/CurvedLineTool.h ../../tools/shape/EqualsidedPolygonTool.h ../../tools/shape/LineTool.h ../../tools/draw/PenTool.h ../../tools/shape/PolygonTool.h ../../tools/shape/SquareRectangleTool.h ../../widgets/AppSettings/AppSettings.h ../../widgets/LabeledSlider/LabeledSlider.h ../../widgets/LayerTab/LayerTab.h ../../widgets/ToolSettings/ToolSettings.h ../../widgets/ToolTab/ToolTab.h ../../widgets/ToolsetButton/ToolsetButton.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../MyWindow.cpp ../../main.cpp ../../qtUtility/inputContext/InputContext.cpp ../../qtUtility/layer/layer.cpp ../../qtUtility/point/point.cpp ../../tools/ToolFunctions.cpp ../../tools/draw/BrushTool.cpp ../../tools/fill/BucketTool.cpp ../../tools/shape/CircleOvalTool.cpp ../../tools/shape/CurvedLineTool.cpp ../../tools/shape/EqualsidedPolygonTool.cpp ../../tools/shape/LineTool.cpp ../../tools/draw/PenTool.cpp ../../tools/shape/PolygonTool.cpp ../../tools/shape/SquareRectangleTool.cpp ../../widgets/AppSettings/AppSettings.cpp ../../widgets/LabeledSlider/LabeledSlider.cpp ../../widgets/LayerTab/LayerTab.cpp ../../widgets/ToolSettings/ToolSettings.cpp ../../widgets/ToolTab/ToolTab.cpp ../../widgets/ToolsetButton/ToolsetButton.cpp $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -409,11 +448,13 @@ compiler_moc_header_clean:
 	-$(DEL_FILE) moc_MyWindow.cpp moc_AppSettings.cpp moc_LabeledSlider.cpp moc_ToolSettings.cpp moc_ToolTab.cpp moc_ToolsetButton.cpp
 moc_MyWindow.cpp: ../../MyWindow.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		../../widgets/AppSettings/AppSettings.h \
 		../../widgets/ToolTab/ToolTab.h \
 		../../widgets/ToolsetButton/ToolsetButton.h \
 		../../widgets/ToolSettings/ToolSettings.h \
 		../../widgets/LabeledSlider/LabeledSlider.h \
+		../../widgets/LayerTab/LayerTab.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/student/QtFiles/Margaryna/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/student/QtFiles/Margaryna -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../MyWindow.h -o moc_MyWindow.cpp
@@ -436,6 +477,7 @@ moc_ToolSettings.cpp: ../../widgets/ToolSettings/ToolSettings.h \
 
 moc_ToolTab.cpp: ../../widgets/ToolTab/ToolTab.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		../../widgets/ToolsetButton/ToolsetButton.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
@@ -443,6 +485,7 @@ moc_ToolTab.cpp: ../../widgets/ToolTab/ToolTab.h \
 
 moc_ToolsetButton.cpp: ../../widgets/ToolsetButton/ToolsetButton.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/student/QtFiles/Margaryna/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/student/QtFiles/Margaryna -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../widgets/ToolsetButton/ToolsetButton.h -o moc_ToolsetButton.cpp
@@ -465,11 +508,13 @@ compiler_clean: compiler_moc_predefs_clean compiler_moc_header_clean
 
 MyWindow.o: ../../MyWindow.cpp ../../MyWindow.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		../../widgets/AppSettings/AppSettings.h \
 		../../widgets/ToolTab/ToolTab.h \
 		../../widgets/ToolsetButton/ToolsetButton.h \
 		../../widgets/ToolSettings/ToolSettings.h \
 		../../widgets/LabeledSlider/LabeledSlider.h \
+		../../widgets/LayerTab/LayerTab.h \
 		../../tools/ToolFunctions.h \
 		../../tools/fill/BucketTool.h \
 		../../tools/shape/LineTool.h \
@@ -479,35 +524,70 @@ MyWindow.o: ../../MyWindow.cpp ../../MyWindow.h \
 
 main.o: ../../main.cpp ../../MyWindow.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		../../widgets/AppSettings/AppSettings.h \
 		../../widgets/ToolTab/ToolTab.h \
 		../../widgets/ToolsetButton/ToolsetButton.h \
 		../../widgets/ToolSettings/ToolSettings.h \
-		../../widgets/LabeledSlider/LabeledSlider.h
+		../../widgets/LabeledSlider/LabeledSlider.h \
+		../../widgets/LayerTab/LayerTab.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
+
+InputContext.o: ../../qtUtility/inputContext/InputContext.cpp ../../qtUtility/inputContext/InputContext.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o InputContext.o ../../qtUtility/inputContext/InputContext.cpp
+
+layer.o: ../../qtUtility/layer/layer.cpp ../../qtUtility/layer/layer.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o layer.o ../../qtUtility/layer/layer.cpp
+
+point.o: ../../qtUtility/point/point.cpp ../../qtUtility/point/point.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o point.o ../../qtUtility/point/point.cpp
 
 ToolFunctions.o: ../../tools/ToolFunctions.cpp ../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ToolFunctions.o ../../tools/ToolFunctions.cpp
 
+BrushTool.o: ../../tools/draw/BrushTool.cpp ../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o BrushTool.o ../../tools/draw/BrushTool.cpp
+
 BucketTool.o: ../../tools/fill/BucketTool.cpp ../../tools/fill/BucketTool.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o BucketTool.o ../../tools/fill/BucketTool.cpp
 
 CircleOvalTool.o: ../../tools/shape/CircleOvalTool.cpp ../../tools/shape/CircleOvalTool.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o CircleOvalTool.o ../../tools/shape/CircleOvalTool.cpp
 
+CurvedLineTool.o: ../../tools/shape/CurvedLineTool.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o CurvedLineTool.o ../../tools/shape/CurvedLineTool.cpp
+
+EqualsidedPolygonTool.o: ../../tools/shape/EqualsidedPolygonTool.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o EqualsidedPolygonTool.o ../../tools/shape/EqualsidedPolygonTool.cpp
+
 LineTool.o: ../../tools/shape/LineTool.cpp ../../tools/shape/LineTool.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o LineTool.o ../../tools/shape/LineTool.cpp
 
 PenTool.o: ../../tools/draw/PenTool.cpp ../../tools/draw/PenTool.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o PenTool.o ../../tools/draw/PenTool.cpp
+
+PolygonTool.o: ../../tools/shape/PolygonTool.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o PolygonTool.o ../../tools/shape/PolygonTool.cpp
+
+SquareRectangleTool.o: ../../tools/shape/SquareRectangleTool.cpp ../../tools/shape/LineTool.h \
+		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
+		../../tools/shape/SquareRectangleTool.h \
+		../../tools/ToolFunctions.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o SquareRectangleTool.o ../../tools/shape/SquareRectangleTool.cpp
 
 AppSettings.o: ../../widgets/AppSettings/AppSettings.cpp ../../widgets/AppSettings/AppSettings.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o AppSettings.o ../../widgets/AppSettings/AppSettings.cpp
@@ -515,17 +595,22 @@ AppSettings.o: ../../widgets/AppSettings/AppSettings.cpp ../../widgets/AppSettin
 LabeledSlider.o: ../../widgets/LabeledSlider/LabeledSlider.cpp ../../widgets/LabeledSlider/LabeledSlider.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o LabeledSlider.o ../../widgets/LabeledSlider/LabeledSlider.cpp
 
+LayerTab.o: ../../widgets/LayerTab/LayerTab.cpp ../../widgets/LayerTab/LayerTab.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o LayerTab.o ../../widgets/LayerTab/LayerTab.cpp
+
 ToolSettings.o: ../../widgets/ToolSettings/ToolSettings.cpp ../../widgets/ToolSettings/ToolSettings.h \
 		../../widgets/LabeledSlider/LabeledSlider.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ToolSettings.o ../../widgets/ToolSettings/ToolSettings.cpp
 
 ToolTab.o: ../../widgets/ToolTab/ToolTab.cpp ../../widgets/ToolTab/ToolTab.h \
 		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
 		../../widgets/ToolsetButton/ToolsetButton.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ToolTab.o ../../widgets/ToolTab/ToolTab.cpp
 
 ToolsetButton.o: ../../widgets/ToolsetButton/ToolsetButton.cpp ../../widgets/ToolsetButton/ToolsetButton.h \
-		../../tools/Tool.h
+		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ToolsetButton.o ../../widgets/ToolsetButton/ToolsetButton.cpp
 
 moc_MyWindow.o: moc_MyWindow.cpp 

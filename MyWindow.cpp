@@ -10,6 +10,7 @@
 #include "widgets/AppSettings/AppSettings.h"
 #include <QMenu>
 #include <iostream>
+#include "qtUtility/inputContext/InputContext.h"
 
 MyWindow::MyWindow(QWidget *parent) : QWidget(parent)
 {
@@ -38,7 +39,7 @@ MyWindow::MyWindow(QWidget *parent) : QWidget(parent)
     //Tools tab
     toolTab = new ToolTab(this);
     toolTab->setGeometry(QRect(startX,0,width-startX,50));
-    connect(toolTab, &ToolTab::toolsetSelected, this, &MyWindow::slot_getTool);
+    connect(toolTab, &ToolTab::toolSelected, this, &MyWindow::slot_getTool);
 
     //Tool settigns tab
     toolSettings = new ToolSettings(this);
@@ -78,15 +79,13 @@ void MyWindow::clean(){
 
 void MyWindow::mousePressEvent(QMouseEvent *event){
     if(!getTool())return;
-    std::cout << "Click! " << currentTool << std::endl;
     currentTool->press(cursorOffset(-startX, event->x()), cursorOffset(-startY, event->y()));
-    std::cout << "Clack!" << std::endl;
     update();
 }
 
 void MyWindow::mouseMoveEvent(QMouseEvent *event){
     if(!getTool())return;
-    currentTool->move(cursorOffset(-startX, event->x()), cursorOffset(-startY, event->y()), event->modifiers());
+    currentTool->move(cursorOffset(-startX, event->x()), cursorOffset(-startY, event->y()),  InputContext());
     update();
 }
 

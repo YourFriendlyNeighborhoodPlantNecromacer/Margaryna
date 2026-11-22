@@ -11,27 +11,45 @@ CONFIG += c++17
 SOURCES += \
     MyWindow.cpp \
     main.cpp \
+    qtUtility/inputContext/InputContext.cpp \
+    qtUtility/layer/layer.cpp \
+    qtUtility/point/point.cpp \
     tools/ToolFunctions.cpp \
+    tools/draw/BrushTool.cpp \
     tools/fill/BucketTool.cpp \
     tools/shape/CircleOvalTool.cpp \
+    tools/shape/CurvedLineTool.cpp \
+    tools/shape/EqualsidedPolygonTool.cpp \
     tools/shape/LineTool.cpp \
     tools/draw/PenTool.cpp \
+    tools/shape/PolygonTool.cpp \
+    tools/shape/SquareRectangleTool.cpp \
     widgets/AppSettings/AppSettings.cpp \
     widgets/LabeledSlider/LabeledSlider.cpp \
+    widgets/LayerTab/LayerTab.cpp \
     widgets/ToolSettings/ToolSettings.cpp \
     widgets/ToolTab/ToolTab.cpp \
     widgets/ToolsetButton/ToolsetButton.cpp
 
 HEADERS += \
+    qtUtility/inputContext/InputContext.h \
+    qtUtility/layer/layer.h \
+    qtUtility/point/point.h \
     tools/ToolFunctions.h \
     MyWindow.h \
     tools/Tool.h \
+    tools/draw/BrushTool.h \
     tools/fill/BucketTool.h \
     tools/shape/CircleOvalTool.h \
+    tools/shape/CurvedLineTool.h \
+    tools/shape/EqualsidedPolygonTool.h \
     tools/shape/LineTool.h \
     tools/draw/PenTool.h \
+    tools/shape/PolygonTool.h \
+    tools/shape/SquareRectangleTool.h \
     widgets/AppSettings/AppSettings.h \
     widgets/LabeledSlider/LabeledSlider.h \
+    widgets/LayerTab/LayerTab.h \
     widgets/ToolSettings/ToolSettings.h \
     widgets/ToolTab/ToolTab.h \
     widgets/ToolsetButton/ToolsetButton.h

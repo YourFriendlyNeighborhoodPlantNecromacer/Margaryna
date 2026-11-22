@@ -23,7 +23,7 @@ public:
     ToolTab(QWidget* parent=nullptr);
 
 signals:
-    void toolsetSelected(TOOL selectedTool);
+    void toolSelected(TOOL selectedTool);
 };
 
 

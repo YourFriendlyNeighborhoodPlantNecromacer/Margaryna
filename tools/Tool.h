@@ -3,15 +3,8 @@
 
 #include <QPoint>
 #include <QPainter>
-
-enum TOOLMODE{
-    Unselected,
-    Shape,
-    Draw,
-    Fill,
-    Select,
-    Special
-};
+#include <QMouseEvent>
+#include <qtUtility/inputContext/InputContext.h>
 
 enum TOOL{
     NotSet,
@@ -41,11 +34,10 @@ public:
 
     Tool() = default;
     virtual ~Tool() = default;
-    virtual void press(int x, int y, bool alternative=false) = 0;
-    virtual void move(int x, int y, bool alternative=false) = 0;
-    virtual void release(int x, int y, bool alternative=false) = 0;
+    virtual void press(int x, int y, InputContext alternative = InputContext()) = 0;
+    virtual void move(int x, int y, InputContext alternative = InputContext()) = 0;
+    virtual void release(int x, int y, InputContext alternative = InputContext()) = 0;
     virtual void cancel(){}
-    virtual void paintPreview(int x, int y, bool alternative=false){}
 };
 
 #endif // TOOL_H

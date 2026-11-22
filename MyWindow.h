@@ -10,6 +10,7 @@
 #include "widgets/AppSettings/AppSettings.h"
 #include "widgets/ToolTab/ToolTab.h"
 #include "widgets/ToolSettings/ToolSettings.h"
+#include "widgets/LayerTab/LayerTab.h"
 
 class MyWindow : public QWidget
 {
@@ -27,6 +28,7 @@ private:
     AppSettings* appSettings;
     ToolSettings* toolSettings;
     ToolTab* toolTab;
+    LayerTab layerTab;
 
     Tool* currentTool;
     TOOL lastSelectedTool;

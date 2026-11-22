@@ -23,7 +23,7 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_ToolTab_t {
     QByteArrayData data[5];
-    char stringdata0[43];
+    char stringdata0[40];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -33,14 +33,13 @@ struct qt_meta_stringdata_ToolTab_t {
 static const qt_meta_stringdata_ToolTab_t qt_meta_stringdata_ToolTab = {
     {
 QT_MOC_LITERAL(0, 0, 7), // "ToolTab"
-QT_MOC_LITERAL(1, 8, 15), // "toolsetSelected"
-QT_MOC_LITERAL(2, 24, 0), // ""
-QT_MOC_LITERAL(3, 25, 4), // "TOOL"
-QT_MOC_LITERAL(4, 30, 12) // "selectedTool"
+QT_MOC_LITERAL(1, 8, 12), // "toolSelected"
+QT_MOC_LITERAL(2, 21, 0), // ""
+QT_MOC_LITERAL(3, 22, 4), // "TOOL"
+QT_MOC_LITERAL(4, 27, 12) // "selectedTool"
 
     },
-    "ToolTab\0toolsetSelected\0\0TOOL\0"
-    "selectedTool"
+    "ToolTab\0toolSelected\0\0TOOL\0selectedTool"
 };
 #undef QT_MOC_LITERAL
 
@@ -72,14 +71,14 @@ void ToolTab::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         auto *_t = static_cast<ToolTab *>(_o);
         (void)_t;
         switch (_id) {
-        case 0: _t->toolsetSelected((*reinterpret_cast< TOOL(*)>(_a[1]))); break;
+        case 0: _t->toolSelected((*reinterpret_cast< TOOL(*)>(_a[1]))); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
         int *result = reinterpret_cast<int *>(_a[0]);
         {
             using _t = void (ToolTab::*)(TOOL );
-            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&ToolTab::toolsetSelected)) {
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&ToolTab::toolSelected)) {
                 *result = 0;
                 return;
             }
@@ -128,7 +127,7 @@ int ToolTab::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 }
 
 // SIGNAL 0
-void ToolTab::toolsetSelected(TOOL _t1)
+void ToolTab::toolSelected(TOOL _t1)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(std::addressof(_t1))) };
     QMetaObject::activate(this, &staticMetaObject, 0, _a);

@@ -31,10 +31,10 @@ ToolTab::ToolTab(QWidget* parent) : QGroupBox(parent){
     toolBoxLayout->addWidget(specialButton);
 
     //Whoever invented lambdas should be counted as one of the TOOLs
-    connect(shapeButton,&ToolsetButton::toolSelected,this, &ToolTab::toolsetSelected);//WHat should i put here???
-    connect(drawButton,&ToolsetButton::toolSelected,this, &ToolTab::toolsetSelected);
-    connect(fillButton, &ToolsetButton::toolSelected, this, &ToolTab::toolsetSelected);
-    connect(selectButton,&ToolsetButton::toolSelected,this, &ToolTab::toolsetSelected); // currently causing crash but that is okay
-    connect(specialButton,&ToolsetButton::toolSelected,this, &ToolTab::toolsetSelected);// currently causing crash but that is okay
+    connect(shapeButton,&ToolsetButton::toolSelected,this, &ToolTab::toolSelected);
+    connect(drawButton,&ToolsetButton::toolSelected,this, &ToolTab::toolSelected);
+    connect(fillButton, &ToolsetButton::toolSelected, this, &ToolTab::toolSelected);
+    connect(selectButton,&ToolsetButton::toolSelected,this, &ToolTab::toolSelected);
+    connect(specialButton,&ToolsetButton::toolSelected,this, &ToolTab::toolSelected);
     setLayout(toolBoxLayout);
 }

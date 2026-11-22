@@ -4,6 +4,7 @@
 #include <QImage>
 #include <cstdlib>
 #include "tools/Tool.h"
+#include "qtUtility/inputContext/InputContext.h"
 //#include <iostream>
 
 class PenTool : public Tool{
@@ -18,9 +19,9 @@ public:
 
     PenTool(QImage* img, QImage* pendingLayer, int penThickness = 3, QColor selected_color = QColor(0,0,0,255));
 
-    void press(int x, int y, bool alternative) override;
-    void move(int x, int y, bool alternative) override;
-    void release(int x, int y, bool alternative) override;
+    void press(int x, int y, InputContext alternative) override;
+    void move(int x, int y, InputContext alternative) override;
+    void release(int x, int y, InputContext alternative) override;
     void cancel() override;
 };
 

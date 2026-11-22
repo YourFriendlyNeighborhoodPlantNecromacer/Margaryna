@@ -1,8 +1,9 @@
 #ifndef CIRCLEOVALTOOL_H
 #define CIRCLEOVALTOOL_H
-#include "tools/Tool.h"
 #include <QImage>
 #include <QColor>
+#include "tools/Tool.h"
+#include "qtUtility/inputContext/InputContext.h"
 
 class CircleOvalTool : public Tool{
 public:
@@ -19,11 +20,13 @@ public:
     int endingX;
     int endingY;
 
+    bool alternativeMode;
+
     CircleOvalTool(QImage* img, QImage* pendingLayer, QImage* previewLayer, QColor primaryColor, QColor secondaryColor, int lineThickness = 3);
 
-    void press(int x, int y, bool alternative) override;
-    void move(int x, int y, bool alternative) override;
-    void release(int x, int y, bool alternative) override;
+    void press(int x, int y, InputContext alternative) override;
+    void move(int x, int y, InputContext alternative) override;
+    void release(int x, int y, InputContext alternative) override;
     void cancel() override;
 };
 
