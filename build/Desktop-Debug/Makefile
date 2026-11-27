@@ -59,6 +59,7 @@ SOURCES       = ../../MyWindow.cpp \
 		../../qtUtility/point/point.cpp \
 		../../tools/ToolFunctions.cpp \
 		../../tools/draw/BrushTool.cpp \
+		../../tools/draw/EraserTool.cpp \
 		../../tools/fill/BucketTool.cpp \
 		../../tools/shape/CircleOvalTool.cpp \
 		../../tools/shape/CurvedLineTool.cpp \
@@ -75,6 +76,7 @@ SOURCES       = ../../MyWindow.cpp \
 		../../widgets/ToolsetButton/ToolsetButton.cpp moc_MyWindow.cpp \
 		moc_AppSettings.cpp \
 		moc_LabeledSlider.cpp \
+		moc_LayerTab.cpp \
 		moc_ToolSettings.cpp \
 		moc_ToolTab.cpp \
 		moc_ToolsetButton.cpp
@@ -85,6 +87,7 @@ OBJECTS       = MyWindow.o \
 		point.o \
 		ToolFunctions.o \
 		BrushTool.o \
+		EraserTool.o \
 		BucketTool.o \
 		CircleOvalTool.o \
 		CurvedLineTool.o \
@@ -102,6 +105,7 @@ OBJECTS       = MyWindow.o \
 		moc_MyWindow.o \
 		moc_AppSettings.o \
 		moc_LabeledSlider.o \
+		moc_LayerTab.o \
 		moc_ToolSettings.o \
 		moc_ToolTab.o \
 		moc_ToolsetButton.o
@@ -191,6 +195,7 @@ DIST          = ../../roadmap \
 		../../MyWindow.h \
 		../../tools/Tool.h \
 		../../tools/draw/BrushTool.h \
+		../../tools/draw/EraserTool.h \
 		../../tools/fill/BucketTool.h \
 		../../tools/shape/CircleOvalTool.h \
 		../../tools/shape/CurvedLineTool.h \
@@ -211,6 +216,7 @@ DIST          = ../../roadmap \
 		../../qtUtility/point/point.cpp \
 		../../tools/ToolFunctions.cpp \
 		../../tools/draw/BrushTool.cpp \
+		../../tools/draw/EraserTool.cpp \
 		../../tools/fill/BucketTool.cpp \
 		../../tools/shape/CircleOvalTool.cpp \
 		../../tools/shape/CurvedLineTool.cpp \
@@ -410,8 +416,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../qtUtility/inputContext/InputContext.h ../../qtUtility/layer/layer.h ../../qtUtility/point/point.h ../../tools/ToolFunctions.h ../../MyWindow.h ../../tools/Tool.h ../../tools/draw/BrushTool.h ../../tools/fill/BucketTool.h ../../tools/shape/CircleOvalTool.h ../../tools/shape/CurvedLineTool.h ../../tools/shape/EqualsidedPolygonTool.h ../../tools/shape/LineTool.h ../../tools/draw/PenTool.h ../../tools/shape/PolygonTool.h ../../tools/shape/SquareRectangleTool.h ../../widgets/AppSettings/AppSettings.h ../../widgets/LabeledSlider/LabeledSlider.h ../../widgets/LayerTab/LayerTab.h ../../widgets/ToolSettings/ToolSettings.h ../../widgets/ToolTab/ToolTab.h ../../widgets/ToolsetButton/ToolsetButton.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../MyWindow.cpp ../../main.cpp ../../qtUtility/inputContext/InputContext.cpp ../../qtUtility/layer/layer.cpp ../../qtUtility/point/point.cpp ../../tools/ToolFunctions.cpp ../../tools/draw/BrushTool.cpp ../../tools/fill/BucketTool.cpp ../../tools/shape/CircleOvalTool.cpp ../../tools/shape/CurvedLineTool.cpp ../../tools/shape/EqualsidedPolygonTool.cpp ../../tools/shape/LineTool.cpp ../../tools/draw/PenTool.cpp ../../tools/shape/PolygonTool.cpp ../../tools/shape/SquareRectangleTool.cpp ../../widgets/AppSettings/AppSettings.cpp ../../widgets/LabeledSlider/LabeledSlider.cpp ../../widgets/LayerTab/LayerTab.cpp ../../widgets/ToolSettings/ToolSettings.cpp ../../widgets/ToolTab/ToolTab.cpp ../../widgets/ToolsetButton/ToolsetButton.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../qtUtility/inputContext/InputContext.h ../../qtUtility/layer/layer.h ../../qtUtility/point/point.h ../../tools/ToolFunctions.h ../../MyWindow.h ../../tools/Tool.h ../../tools/draw/BrushTool.h ../../tools/draw/EraserTool.h ../../tools/fill/BucketTool.h ../../tools/shape/CircleOvalTool.h ../../tools/shape/CurvedLineTool.h ../../tools/shape/EqualsidedPolygonTool.h ../../tools/shape/LineTool.h ../../tools/draw/PenTool.h ../../tools/shape/PolygonTool.h ../../tools/shape/SquareRectangleTool.h ../../widgets/AppSettings/AppSettings.h ../../widgets/LabeledSlider/LabeledSlider.h ../../widgets/LayerTab/LayerTab.h ../../widgets/ToolSettings/ToolSettings.h ../../widgets/ToolTab/ToolTab.h ../../widgets/ToolsetButton/ToolsetButton.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../MyWindow.cpp ../../main.cpp ../../qtUtility/inputContext/InputContext.cpp ../../qtUtility/layer/layer.cpp ../../qtUtility/point/point.cpp ../../tools/ToolFunctions.cpp ../../tools/draw/BrushTool.cpp ../../tools/draw/EraserTool.cpp ../../tools/fill/BucketTool.cpp ../../tools/shape/CircleOvalTool.cpp ../../tools/shape/CurvedLineTool.cpp ../../tools/shape/EqualsidedPolygonTool.cpp ../../tools/shape/LineTool.cpp ../../tools/draw/PenTool.cpp ../../tools/shape/PolygonTool.cpp ../../tools/shape/SquareRectangleTool.cpp ../../widgets/AppSettings/AppSettings.cpp ../../widgets/LabeledSlider/LabeledSlider.cpp ../../widgets/LayerTab/LayerTab.cpp ../../widgets/ToolSettings/ToolSettings.cpp ../../widgets/ToolTab/ToolTab.cpp ../../widgets/ToolsetButton/ToolsetButton.cpp $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -443,9 +449,9 @@ compiler_moc_predefs_clean:
 moc_predefs.h: /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 	g++ -pipe -g -std=gnu++1z -Wall -Wextra -dM -E -o moc_predefs.h /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: moc_MyWindow.cpp moc_AppSettings.cpp moc_LabeledSlider.cpp moc_ToolSettings.cpp moc_ToolTab.cpp moc_ToolsetButton.cpp
+compiler_moc_header_make_all: moc_MyWindow.cpp moc_AppSettings.cpp moc_LabeledSlider.cpp moc_LayerTab.cpp moc_ToolSettings.cpp moc_ToolTab.cpp moc_ToolsetButton.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_MyWindow.cpp moc_AppSettings.cpp moc_LabeledSlider.cpp moc_ToolSettings.cpp moc_ToolTab.cpp moc_ToolsetButton.cpp
+	-$(DEL_FILE) moc_MyWindow.cpp moc_AppSettings.cpp moc_LabeledSlider.cpp moc_LayerTab.cpp moc_ToolSettings.cpp moc_ToolTab.cpp moc_ToolsetButton.cpp
 moc_MyWindow.cpp: ../../MyWindow.h \
 		../../tools/Tool.h \
 		../../qtUtility/inputContext/InputContext.h \
@@ -455,6 +461,8 @@ moc_MyWindow.cpp: ../../MyWindow.h \
 		../../widgets/ToolSettings/ToolSettings.h \
 		../../widgets/LabeledSlider/LabeledSlider.h \
 		../../widgets/LayerTab/LayerTab.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/student/QtFiles/Margaryna/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/student/QtFiles/Margaryna -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../MyWindow.h -o moc_MyWindow.cpp
@@ -468,6 +476,11 @@ moc_LabeledSlider.cpp: ../../widgets/LabeledSlider/LabeledSlider.h \
 		moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/student/QtFiles/Margaryna/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/student/QtFiles/Margaryna -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../widgets/LabeledSlider/LabeledSlider.h -o moc_LabeledSlider.cpp
+
+moc_LayerTab.cpp: ../../widgets/LayerTab/LayerTab.h \
+		moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/student/QtFiles/Margaryna/build/Desktop-Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/student/QtFiles/Margaryna -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../widgets/LayerTab/LayerTab.h -o moc_LayerTab.cpp
 
 moc_ToolSettings.cpp: ../../widgets/ToolSettings/ToolSettings.h \
 		../../widgets/LabeledSlider/LabeledSlider.h \
@@ -515,11 +528,15 @@ MyWindow.o: ../../MyWindow.cpp ../../MyWindow.h \
 		../../widgets/ToolSettings/ToolSettings.h \
 		../../widgets/LabeledSlider/LabeledSlider.h \
 		../../widgets/LayerTab/LayerTab.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
 		../../tools/ToolFunctions.h \
 		../../tools/fill/BucketTool.h \
 		../../tools/shape/LineTool.h \
 		../../tools/draw/PenTool.h \
-		../../tools/shape/CircleOvalTool.h
+		../../tools/draw/EraserTool.h \
+		../../tools/shape/CircleOvalTool.h \
+		../../tools/shape/CurvedLineTool.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o MyWindow.o ../../MyWindow.cpp
 
 main.o: ../../main.cpp ../../MyWindow.h \
@@ -530,38 +547,61 @@ main.o: ../../main.cpp ../../MyWindow.h \
 		../../widgets/ToolsetButton/ToolsetButton.h \
 		../../widgets/ToolSettings/ToolSettings.h \
 		../../widgets/LabeledSlider/LabeledSlider.h \
-		../../widgets/LayerTab/LayerTab.h
+		../../widgets/LayerTab/LayerTab.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
 
 InputContext.o: ../../qtUtility/inputContext/InputContext.cpp ../../qtUtility/inputContext/InputContext.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o InputContext.o ../../qtUtility/inputContext/InputContext.cpp
 
-layer.o: ../../qtUtility/layer/layer.cpp ../../qtUtility/layer/layer.h
+layer.o: ../../qtUtility/layer/layer.cpp ../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o layer.o ../../qtUtility/layer/layer.cpp
 
 point.o: ../../qtUtility/point/point.cpp ../../qtUtility/point/point.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o point.o ../../qtUtility/point/point.cpp
 
-ToolFunctions.o: ../../tools/ToolFunctions.cpp ../../tools/ToolFunctions.h
+ToolFunctions.o: ../../tools/ToolFunctions.cpp ../../tools/ToolFunctions.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ToolFunctions.o ../../tools/ToolFunctions.cpp
 
 BrushTool.o: ../../tools/draw/BrushTool.cpp ../../tools/Tool.h \
-		../../qtUtility/inputContext/InputContext.h
+		../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o BrushTool.o ../../tools/draw/BrushTool.cpp
+
+EraserTool.o: ../../tools/draw/EraserTool.cpp ../../tools/draw/EraserTool.h \
+		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
+		../../tools/ToolFunctions.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o EraserTool.o ../../tools/draw/EraserTool.cpp
 
 BucketTool.o: ../../tools/fill/BucketTool.cpp ../../tools/fill/BucketTool.h \
 		../../tools/Tool.h \
 		../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o BucketTool.o ../../tools/fill/BucketTool.cpp
 
 CircleOvalTool.o: ../../tools/shape/CircleOvalTool.cpp ../../tools/shape/CircleOvalTool.h \
 		../../tools/Tool.h \
 		../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o CircleOvalTool.o ../../tools/shape/CircleOvalTool.cpp
 
-CurvedLineTool.o: ../../tools/shape/CurvedLineTool.cpp 
+CurvedLineTool.o: ../../tools/shape/CurvedLineTool.cpp ../../tools/shape/CurvedLineTool.h \
+		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o CurvedLineTool.o ../../tools/shape/CurvedLineTool.cpp
 
 EqualsidedPolygonTool.o: ../../tools/shape/EqualsidedPolygonTool.cpp 
@@ -570,12 +610,16 @@ EqualsidedPolygonTool.o: ../../tools/shape/EqualsidedPolygonTool.cpp
 LineTool.o: ../../tools/shape/LineTool.cpp ../../tools/shape/LineTool.h \
 		../../tools/Tool.h \
 		../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o LineTool.o ../../tools/shape/LineTool.cpp
 
 PenTool.o: ../../tools/draw/PenTool.cpp ../../tools/draw/PenTool.h \
 		../../tools/Tool.h \
 		../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o PenTool.o ../../tools/draw/PenTool.cpp
 
@@ -585,6 +629,8 @@ PolygonTool.o: ../../tools/shape/PolygonTool.cpp
 SquareRectangleTool.o: ../../tools/shape/SquareRectangleTool.cpp ../../tools/shape/LineTool.h \
 		../../tools/Tool.h \
 		../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
 		../../tools/shape/SquareRectangleTool.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o SquareRectangleTool.o ../../tools/shape/SquareRectangleTool.cpp
@@ -621,6 +667,9 @@ moc_AppSettings.o: moc_AppSettings.cpp
 
 moc_LabeledSlider.o: moc_LabeledSlider.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_LabeledSlider.o moc_LabeledSlider.cpp
+
+moc_LayerTab.o: moc_LayerTab.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_LayerTab.o moc_LayerTab.cpp
 
 moc_ToolSettings.o: moc_ToolSettings.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_ToolSettings.o moc_ToolSettings.cpp

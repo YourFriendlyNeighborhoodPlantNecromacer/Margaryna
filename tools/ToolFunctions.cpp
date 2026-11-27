@@ -1,5 +1,6 @@
 #include <QColor>
 #include <QImage>
+#include <QPainter>
 #include "ToolFunctions.h"
 #include <iostream>
 #include <stack>
@@ -24,8 +25,8 @@ bool isInBounds(int width, int height, int x, int y){
     return (x<width && x>=0 && y<height && y>=0);
 }
 
-bool isInBounds(QImage* img, int x, int y){
-    return isInBounds(img->width(), img->height(), x, y);
+bool isInBounds(layer& targetLayer, int x, int y){
+    return isInBounds(targetLayer.img.width(), targetLayer.img.height(), x, y);
 }
 
 
@@ -34,24 +35,24 @@ bool isAreaInBounds(int width, int height, int x, int y, int radius){
     return (x+radius<width && x-radius>=0 && y+radius<height && y-radius>=0);
 }
 
-bool isAreaInBounds(QImage* img, int x, int y, int radius){
-    return isAreaInBounds(img->width(), img->height(), x, y, radius);
+bool isAreaInBounds(layer& targetLayer, int x, int y, int radius){
+    return isAreaInBounds(targetLayer.img.width(), targetLayer.img.height(), x, y, radius);
 }
 
 bool isAreaInBounds(int width, int height, int x, int y, int boxWidth, int boxHeight){
     return (x+(boxWidth/2.0)<width && x-(boxWidth/2.0)>=0 && y+(boxHeight/2.0)<height && y-(boxHeight/2.0)>=0);
 }
 
-bool isAreaInBounds(QImage* img, int x, int y, int boxWidth, int boxHeight){
-    return isAreaInBounds(img->width(), img->height(), x, y, boxWidth, boxHeight);
+bool isAreaInBounds(layer& targetLayer, int x, int y, int boxWidth, int boxHeight){
+    return isAreaInBounds(targetLayer.img.width(), targetLayer.img.height(), x, y, boxWidth, boxHeight);
 }
 
 bool isAreaInBounds(int width, int height, int x, int y, int left, int right, int up, int down){
     return (x+right<width && x-left>=0 && y-up>=0 && y+down<height);
 }
 
-bool isAreaInBounds(QImage* img, int x, int y, int left, int right, int up, int down){
-    return isAreaInBounds(img->width(), img->height(), x, y, left, right, up, down);
+bool isAreaInBounds(layer& targetLayer, int x, int y, int left, int right, int up, int down){
+    return isAreaInBounds(targetLayer.img.width(), targetLayer.img.height(), x, y, left, right, up, down);
 }
 
 
@@ -63,13 +64,13 @@ void setColor(QColor color, unsigned char* ptr, int width, int x, int y){
     ptr[width*4*y + 4*x + 3] = color.alpha();
 }
 
-void setColor(QColor color, QImage* img, int x, int y){
-    setColor(color, img->bits(), img->width(), x, y);
+void setColor(QColor color, layer& targetLayer, int x, int y){
+    setColor(color, targetLayer.img.bits(), targetLayer.img.width(), x, y);
 }
 
-void safeSetColor(QColor color, QImage* img, int x, int y){
-    if(!isInBounds(img, x, y))return;
-    setColor(color, img, x, y);
+void safeSetColor(QColor color, layer& targetLayer, int x, int y){
+    if(!isInBounds(targetLayer, x, y))return;
+    setColor(color, targetLayer, x, y);
 }
 
 void safeSetColor(QColor color, unsigned char* ptr, int width, int height, int x, int y){
@@ -94,13 +95,13 @@ bool isColor(unsigned char* ptr, QColor color, int width, int x, int y){
     return true;
 }
 
-bool isColor(QImage* layer, QColor color, int x, int y){
-    return isColor(layer->bits(), color, layer->width(), x, y);
+bool isColor(layer& targetLayer, QColor color, int x, int y){
+    return isColor(targetLayer.img.bits(), color, targetLayer.img.width(), x, y);
 }
 
-bool safeIsColor(QImage* layer, QColor color, int x, int y){
-    if(!isInBounds(layer,  x, y))return false;
-    return isColor(layer, color, x, y);
+bool safeIsColor(layer& targetLayer, QColor color, int x, int y){
+    if(!isInBounds(targetLayer, x, y))return false;
+    return isColor(targetLayer, color, x, y);
 }
 
 bool safeIsColor(unsigned char* ptr, QColor color, int width, int height, int x, int y){
@@ -112,8 +113,8 @@ QColor getColor(unsigned char* ptr, int width, int x, int y){
     return QColor(ptr[x*4+width*y*4+0], ptr[x*4+width*y*4+1], ptr[x*4+width*y*4+2], ptr[x*4+width*y*4+3]);
 }
 
-QColor getColor(QImage* layer, int x, int y){
-    return getColor(layer->bits(), layer->width(), x, y);
+QColor getColor(layer& targetLayer, int x, int y){
+    return getColor(targetLayer.img.bits(), targetLayer.img.width(), x, y);
 }
 
 QColor safeGetColor(unsigned char* ptr, int width, int height, int x, int y){
@@ -121,8 +122,8 @@ QColor safeGetColor(unsigned char* ptr, int width, int height, int x, int y){
     return QColor(0,0,0,0);
 }
 
-QColor safeGetColor(QImage* layer, int x, int y){
-    return safeGetColor(layer->bits(), layer->width(), layer->height(), x, y);
+QColor safeGetColor(layer& targetLayer, int x, int y){
+    return safeGetColor(targetLayer.img.bits(), targetLayer.img.width(), targetLayer.img.height(), x, y);
 }
 
 
@@ -134,13 +135,13 @@ void stamp(unsigned char* ptr, int width, QColor color, int radius, int cx, int 
     for (int y = -radius; y <= radius; y++) for (int x = -radius; x <= radius; x++) if (x*x + y*y <= radius*radius) setColor(color, ptr, width, x+cx, y+cy);
 }
 
-void stamp(QImage* layer, QColor color, int radius, int cx, int cy){
-    for (int y = -radius; y <= radius; y++)for (int x = -radius; x <= radius; x++)if (x*x + y*y <= radius*radius)setColor(color, layer, x+cx, y+cy);
+void stamp(layer& targetLayer, QColor color, int radius, int cx, int cy){
+    for (int y = -radius; y <= radius; y++)for (int x = -radius; x <= radius; x++)if (x*x + y*y <= radius*radius)setColor(color, targetLayer, x+cx, y+cy);
 }
 
-void safeStamp(QImage* layer, QColor color, int radius, int cx, int cy){
-    if(isAreaInBounds(layer, cx, cy, radius))stamp(layer, color, radius, cx, cy);
-    else for(int y=-radius;y<=radius;y++)for(int x=-radius;x<=radius;x++)if(x*x+y*y<=radius*radius)safeSetColor(color,layer,x+cx,y+cy);
+void safeStamp(layer& targetLayer, QColor color, int radius, int cx, int cy){
+    if(isAreaInBounds(targetLayer, cx, cy, radius))stamp(targetLayer, color, radius, cx, cy);
+    else for(int y=-radius;y<=radius;y++)for(int x=-radius;x<=radius;x++)if(x*x+y*y<=radius*radius)safeSetColor(color,targetLayer,x+cx,y+cy);
 }
 
 void safeStamp(unsigned char* ptr, int width, int height, QColor color, int radius, int cx, int cy){
@@ -188,8 +189,8 @@ void drawLineBetween(unsigned char* ptr, int width, int height, QColor color, in
     }
 }
 
-void drawLineBetween(QImage* layer, QColor color, int radius, int sx, int sy, int ex, int ey){
-    drawLineBetween(layer->bits(), layer->width(), layer->height(), color, radius, sx, sy, ex, ey);
+void drawLineBetween(layer& targetLayer, QColor color, int radius, int sx, int sy, int ex, int ey){
+    drawLineBetween(targetLayer.img.bits(), targetLayer.img.width(), targetLayer.img.height(), color, radius, sx, sy, ex, ey);
 }
 
 void safeDrawLineBetween(unsigned char* ptr, int width, int height, QColor color, int radius, int sx, int sy, int ex, int ey){
@@ -230,8 +231,8 @@ void safeDrawLineBetween(unsigned char* ptr, int width, int height, QColor color
     }
 }
 
-void safeDrawLineBetween(QImage* layer, QColor color, int radius, int sx, int sy, int ex, int ey){
-    safeDrawLineBetween(layer->bits(), layer->width(), layer->height(), color, radius, sx, sy, ex, ey);
+void safeDrawLineBetween(layer& targetLayer, QColor color, int radius, int sx, int sy, int ex, int ey){
+    safeDrawLineBetween(targetLayer.img.bits(), targetLayer.img.width(), targetLayer.img.height(), color, radius, sx, sy, ex, ey);
 }
 
 
@@ -245,18 +246,18 @@ double argumentForValue(double a, double b, int y){
 }
 
 
-void globalFloodFill(QImage* currentLayer, QImage* pendingLayer, QColor repaintColor, int sx, int sy, int tolerance){
-    QColor targetColor = getColor(currentLayer, sx, sy);
-    for(int y=0; y<currentLayer->height();y++)for(int x=0; x<currentLayer->width();x++)
-            if(getColor(currentLayer, x, y) == targetColor)setColor(repaintColor, pendingLayer, x, y);
+void globalFloodFill(layer& targetLayer, layer& pendingLayer, QColor repaintColor, int sx, int sy, int tolerance){
+    QColor targetColor = getColor(targetLayer, sx, sy);
+    for(int y=0; y<targetLayer.img.height();y++)for(int x=0; x<targetLayer.img.width();x++)
+            if(getColor(targetLayer, x, y) == targetColor)setColor(repaintColor, pendingLayer, x, y);
 }
 
-void floodFill(QImage* layer, QImage* alpha, QColor repaintColor, int sx, int sy, int tolerance){
-    QColor targetColor = getColor(layer, sx, sy);
+void floodFill(layer& targetLayer, layer& alpha, QColor repaintColor, int sx, int sy, int tolerance){
+    QColor targetColor = getColor(targetLayer, sx, sy);
     if(targetColor==repaintColor)return;
     std::stack<int> a;
 
-    a.push(layer->width()*sy+sx);
+    a.push(targetLayer.img.width()*sy+sx);
 
     int currentNode;
     int x;
@@ -265,16 +266,16 @@ void floodFill(QImage* layer, QImage* alpha, QColor repaintColor, int sx, int sy
     while(!a.empty()){
         c++;
         currentNode=a.top();
-        x=currentNode%layer->width();
-        y=currentNode/layer->width();
+        x=currentNode%targetLayer.img.width();
+        y=currentNode/targetLayer.img.width();
         a.pop();
 
         setColor(repaintColor,alpha,x,y);
 
-        if(x-1>=0)if(getColor(alpha, x-1, y)==Qt::transparent)if(getColor(layer,x-1,y)==targetColor) a.push(currentNode-1);
-        if(x+1<layer->width())if(getColor(alpha, x+1, y)==Qt::transparent)if( getColor(layer,x+1,y)==targetColor) a.push(currentNode+1);
-        if(y-1>=0)if(getColor(alpha, x, y-1)==Qt::transparent)if(getColor(layer,x,y-1)==targetColor) a.push(currentNode-layer->width());
-        if(y+1<layer->height())if(getColor(alpha, x, y+1)==Qt::transparent)if(getColor(layer,x,y+1)==targetColor) a.push(currentNode+layer->width());
+        if(x-1>=0)if(getColor(alpha, x-1, y)==Qt::transparent)if(getColor(targetLayer,x-1,y)==targetColor) a.push(currentNode-1);
+        if(x+1<targetLayer.img.width())if(getColor(alpha, x+1, y)==Qt::transparent)if(getColor(targetLayer,x+1,y)==targetColor) a.push(currentNode+1);
+        if(y-1>=0)if(getColor(alpha, x, y-1)==Qt::transparent)if(getColor(targetLayer,x,y-1)==targetColor) a.push(currentNode-targetLayer.img.width());
+        if(y+1<targetLayer.img.height())if(getColor(alpha, x, y+1)==Qt::transparent)if(getColor(targetLayer,x,y+1)==targetColor) a.push(currentNode+targetLayer.img.width());
     }
 }
 
@@ -284,21 +285,16 @@ int cursorOffset(int offset, int coordinate){
 }
 
 
-int help(double canvasValue, double colorVal, double alpha){
-    int val=canvasValue*(255-alpha)/255 + colorVal*alpha/255;
-    if(val>255)return 255;
-    if(val<0) return 0;
-    return val;
+void applyLayer(layer& currentLayer, layer& pendingLayer){
+    QPainter painter(&currentLayer.img);
+    painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
+    painter.drawImage(0, 0, pendingLayer.img);
 }
 
-void applyLayer(QImage* currentLayer, QImage* pendingLayer){
-    int width = currentLayer->width();
-    int height = currentLayer->height();
-    unsigned char* rPtr = currentLayer->bits();
-    unsigned char* sPtr = pendingLayer->bits();
-    for(int y=0;y<height;y++)for(int x=0;x<width;x++)if(sPtr[width*y*4+x*4+3]!=0)for(int c=0;c<3;c++){
-                    rPtr[width*y*4+x*4+c]=help(rPtr[width*y*4+x*4+c],sPtr[width*y*4+x*4+c],sPtr[width*y*4+x*4+3]);
-    }
+void eraseLayer(layer& targetLayer, layer& eraserMask){
+    QPainter painter(&targetLayer.img);
+    painter.setCompositionMode(QPainter::CompositionMode_DestinationOut);
+    painter.drawImage(0, 0, eraserMask.img);
 }
 
 double getDistance(int Ax, int Ay, int Bx, int By){
@@ -309,7 +305,7 @@ double getDistanceSquared(int Ax, int Ay, int Bx, int By){
     return (Ax-Bx)*(Ax-Bx)+(Ay-By)*(Ay-By);
 }
 
-void drawCircle(QImage* currentLayer, QColor color, int cx, int cy, double radius, int thickness){
+void drawCircle(layer& currentLayer, QColor color, int cx, int cy, double radius, int thickness){
     if(!isInBounds(currentLayer, cx, cy))return;
     double PI = 3.14;
     if(radius==0)safeStamp(currentLayer, color, thickness, cx, cy);

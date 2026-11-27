@@ -3,9 +3,9 @@
 #include "../ToolFunctions.h"
 #include "qtUtility/inputContext/InputContext.h"
 
-BucketTool::BucketTool(QImage* img, QImage* pendingLayer, QColor selected_color, bool isGlobal, int colorOffsetTolerance) : selectedLayer(img), pendingLayer(pendingLayer), isGlobal(isGlobal), color(selected_color), tolerance(colorOffsetTolerance){}
+BucketTool::BucketTool(layer& selectedLayer, layer& pendingLayer, QColor selected_color, bool isGlobal, int colorOffsetTolerance) : selectedLayer(selectedLayer), pendingLayer(pendingLayer), isGlobal(isGlobal), color(selected_color), tolerance(colorOffsetTolerance){}
 
-void BucketTool::press(int x, int y, InputContext alternative){
+void BucketTool::press(int x, int y, InputContext inputContext){
     if(!isInBounds(selectedLayer, x, y))return;
     if(color.alpha()==0)return;
     if(isGlobal)globalFloodFill(selectedLayer, pendingLayer, color, x, y);
@@ -13,11 +13,11 @@ void BucketTool::press(int x, int y, InputContext alternative){
         std::cout << "local" << std::endl;
         floodFill(selectedLayer, pendingLayer, color, x, y);
     }applyLayer(selectedLayer, pendingLayer);
-    pendingLayer->fill(Qt::transparent);
+    pendingLayer.img.fill(Qt::transparent);
 }
 
-void BucketTool::move(int x, int y, InputContext alternative){}
+void BucketTool::move(int x, int y, InputContext inputContext){}
 
-void BucketTool::release(int x, int y, InputContext alternative){}
+void BucketTool::release(int x, int y, InputContext inputContext){}
 
 void BucketTool::cancel(){}

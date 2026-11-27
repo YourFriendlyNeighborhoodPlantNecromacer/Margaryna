@@ -5,35 +5,35 @@
 #include <iostream>
 //#include <iostream>
 
-LineTool::LineTool(QImage* img, QImage* pendingLayer, QImage* previewLayer, QColor selected_color, int lineThickness) : selectedLayer(img), pendingLayer(pendingLayer), toolPreviewLayer(previewLayer), color(selected_color), lineThickness(lineThickness) {
+LineTool::LineTool(layer& selectedLayer, layer& pendingLayer, layer& previewLayer, QColor selected_color, int lineThickness) : selectedLayer(selectedLayer), pendingLayer(pendingLayer), toolPreviewLayer(previewLayer), color(selected_color), lineThickness(lineThickness) {
 }
 
-void LineTool::press(int x, int y, InputContext alternative){
+void LineTool::press(int x, int y, InputContext inputContext){
     active = true;
     startingX = x;
     endingX = x;
     startingY = y;
     endingY = y;
-    toolPreviewLayer->fill(Qt::transparent);
+    toolPreviewLayer.img.fill(Qt::transparent);
     safeDrawLineBetween(toolPreviewLayer, color, lineThickness, startingX, startingY, endingX, endingY);
 }
 
-void LineTool::move(int x, int y, InputContext alternative){
+void LineTool::move(int x, int y, InputContext inputContext){
     if (!active) return;
     endingX = x;
     endingY = y;
-    toolPreviewLayer->fill(Qt::transparent);
+    toolPreviewLayer.img.fill(Qt::transparent);
     safeDrawLineBetween(toolPreviewLayer, color, lineThickness, startingX, startingY, endingX, endingY);
 }
 
-void LineTool::release(int x, int y, InputContext alternative){
+void LineTool::release(int x, int y, InputContext inputContext){
     active = false;
     endingX = x;
     endingY = y;
-    toolPreviewLayer->fill(Qt::transparent);
+    toolPreviewLayer.img.fill(Qt::transparent);
     safeDrawLineBetween(pendingLayer, color, lineThickness, startingX, startingY, endingX, endingY);
     applyLayer(selectedLayer, pendingLayer);
-    pendingLayer->fill(Qt::transparent);
+    pendingLayer.img.fill(Qt::transparent);
 }
 
 void LineTool::cancel(){

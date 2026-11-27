@@ -25,12 +25,25 @@ ToolSettings::ToolSettings(QWidget* parent) : QGroupBox("Tool Settings", parent)
     primaryColorBluePicker->setLabelText("B");
     primaryColorAlphaPicker = new LabeledSlider(primaryColorWidget);
     primaryColorAlphaPicker->setLabelText("A");
+    primaryColorAlphaPicker->setSliderValue(255);
 
     primaryColorSliderBoxLayout->addWidget(primaryColorRedPicker);
     primaryColorSliderBoxLayout->addWidget(primaryColorGreenPicker);
     primaryColorSliderBoxLayout->addWidget(primaryColorBluePicker);
     primaryColorSliderBoxLayout->addWidget(primaryColorAlphaPicker);
     primaryColorWidget->setLayout(primaryColorSliderBoxLayout);
+
+    eraserAlphaWidget = new QWidget;
+    eraserAlphaLayout = new QHBoxLayout(eraserAlphaWidget);
+    eraserAlphaPicker = new LabeledSlider(eraserAlphaWidget);
+    eraserAlphaPicker->setLabelText("A");
+    eraserAlphaPicker->setSliderValue(primaryColorAlphaPicker->getSliderValue());
+    eraserAlphaLayout->addWidget(eraserAlphaPicker);
+
+    connect(primaryColorAlphaPicker->slider, &QSlider::valueChanged,
+            eraserAlphaPicker->slider, &QSlider::setValue);
+    connect(eraserAlphaPicker->slider, &QSlider::valueChanged,
+            primaryColorAlphaPicker->slider, &QSlider::setValue);
 
 
     secondaryColorWidget = new QWidget;
@@ -94,6 +107,7 @@ ToolSettings::ToolSettings(QWidget* parent) : QGroupBox("Tool Settings", parent)
 
 
     masterBox->addWidget(primaryColorWidget);
+    masterBox->addWidget(eraserAlphaWidget);
     masterBox->addWidget(secondaryColorWidget);
     masterBox->addWidget(radiusWidget);
     masterBox->addWidget(fillWidget);
@@ -122,6 +136,7 @@ bool ToolSettings::getIsBucketGlobal(){
 
 void ToolSettings::hideAllWidgets(){
     primaryColorWidget->hide();
+    eraserAlphaWidget->hide();
     secondaryColorWidget->hide();
     radiusWidget->hide();
     fillWidget->hide();
@@ -129,18 +144,35 @@ void ToolSettings::hideAllWidgets(){
     shapeModeWidget->hide();
 }
 
+//Draw
 void ToolSettings::showPenSettings(){
     hideAllWidgets();
     primaryColorWidget->show();
     radiusWidget->show();
 }
 
+void ToolSettings::showEraserSettings(){
+    hideAllWidgets();
+    eraserAlphaWidget->show();
+    radiusWidget->show();
+
+}
+
+//Shape
 void ToolSettings::showLineSettings(){
     hideAllWidgets();
     primaryColorWidget->show();
     radiusWidget->show();
 }
 
+void ToolSettings::showCurvedLineSettings(){
+    hideAllWidgets();
+    primaryColorWidget->show();
+    secondaryColorWidget->show();
+    radiusWidget->show();
+}
+
+//FIll
 void ToolSettings::showBucketSettings(){
     hideAllWidgets();
     primaryColorWidget->show();

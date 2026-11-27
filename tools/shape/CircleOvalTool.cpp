@@ -3,8 +3,8 @@
 #include "qtUtility/inputContext/InputContext.h"
 #include <iostream>
 
-CircleOvalTool::CircleOvalTool(QImage* img, QImage* pendingLayer, QImage* previewLayer, QColor primaryColor, QColor secondaryColor, int lineThickness) :
-    selectedLayer(img), pendingLayer(pendingLayer), toolPreviewLayer(previewLayer), primaryColor(primaryColor), secondaryColor(secondaryColor), lineThickness(lineThickness){
+CircleOvalTool::CircleOvalTool(layer& selectedLayer, layer& pendingLayer, layer& previewLayer, QColor primaryColor, QColor secondaryColor, int lineThickness) :
+    selectedLayer(selectedLayer), pendingLayer(pendingLayer), toolPreviewLayer(previewLayer), primaryColor(primaryColor), secondaryColor(secondaryColor), lineThickness(lineThickness){
     active = false;
     alternativeMode = false;
     startingX=0;
@@ -13,35 +13,35 @@ CircleOvalTool::CircleOvalTool(QImage* img, QImage* pendingLayer, QImage* previe
     endingY=0;
 }
 
-void CircleOvalTool::press(int x, int y, InputContext alternative){
+void CircleOvalTool::press(int x, int y, InputContext inputContext){
     startingX=x;
     startingY=y;
     endingX=x;
     endingY=y;
-    toolPreviewLayer->fill(Qt::transparent);
+    toolPreviewLayer.img.fill(Qt::transparent);
     drawCircle(toolPreviewLayer, primaryColor, startingX, startingY, getDistance(startingX, startingY, endingX, endingY), lineThickness);
     std::cout << "pressed" << std::endl;
 }
 
-void CircleOvalTool::move(int x, int y, InputContext alternative){
+void CircleOvalTool::move(int x, int y, InputContext inputContext){
     endingX=x;
     endingY=y;
-    toolPreviewLayer->fill(Qt::transparent);
-    if(alternative.isShiftPressed)std::cout << "Drawing Elipse" << std::endl;
+    toolPreviewLayer.img.fill(Qt::transparent);
+    if(inputContext.alternativeMode)std::cout << "Drawing Elipse" << std::endl;
     else {
         std::cout << "Drawing circle" << std::endl;
         drawCircle(toolPreviewLayer, primaryColor, startingX, startingY, getDistance(startingX, startingY, endingX, endingY), lineThickness);
     }
 }
 
-void CircleOvalTool::release(int x, int y, InputContext alternative){
+void CircleOvalTool::release(int x, int y, InputContext inputContext){
     endingX=x;
     endingY=y;
-    toolPreviewLayer->fill(Qt::transparent);
+    toolPreviewLayer.img.fill(Qt::transparent);
     drawCircle(pendingLayer, primaryColor, startingX, startingY, getDistance(startingX, startingY, endingX, endingY), lineThickness);
     floodFill(pendingLayer, pendingLayer, secondaryColor, startingX, startingY);
     applyLayer(selectedLayer, pendingLayer);
-    pendingLayer->fill(Qt::transparent);
+    pendingLayer.img.fill(Qt::transparent);
 }
 
 void CircleOvalTool::cancel(){

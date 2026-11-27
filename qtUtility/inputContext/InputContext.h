@@ -4,10 +4,12 @@
 struct InputContext
 {
 public:
-    bool isShiftPressed;
-    bool isCtrlPressed;
-    //bool isZPressed;
-    InputContext(bool isShiftPressed=false, bool isCtrlPressed=false);
+    bool leftClick;
+    bool rightClick;
+    bool alternativeMode;
+    bool shiftMode;
+    bool controlMode;
+    InputContext(bool leftClick=false, bool rightClick=false, bool alternativeMode=false, bool shiftMode=false, bool controlMode=false);
 };
 
 #endif // INPUTCONTEXT_H

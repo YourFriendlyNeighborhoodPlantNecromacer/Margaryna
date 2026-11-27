@@ -1,15 +1,15 @@
 #ifndef CIRCLEOVALTOOL_H
 #define CIRCLEOVALTOOL_H
-#include <QImage>
 #include <QColor>
 #include "tools/Tool.h"
 #include "qtUtility/inputContext/InputContext.h"
+#include "qtUtility/layer/layer.h"
 
 class CircleOvalTool : public Tool{
 public:
-    QImage* selectedLayer;
-    QImage* pendingLayer;
-    QImage* toolPreviewLayer;
+    layer& selectedLayer;
+    layer& pendingLayer;
+    layer& toolPreviewLayer;
     QColor primaryColor;
     QColor secondaryColor;
     bool active = false;
@@ -22,11 +22,11 @@ public:
 
     bool alternativeMode;
 
-    CircleOvalTool(QImage* img, QImage* pendingLayer, QImage* previewLayer, QColor primaryColor, QColor secondaryColor, int lineThickness = 3);
+    CircleOvalTool(layer& selectedLayer, layer& pendingLayer, layer& previewLayer, QColor primaryColor, QColor secondaryColor, int lineThickness = 3);
 
-    void press(int x, int y, InputContext alternative) override;
-    void move(int x, int y, InputContext alternative) override;
-    void release(int x, int y, InputContext alternative) override;
+    void press(int x, int y, InputContext inputContext) override;
+    void move(int x, int y, InputContext inputContext) override;
+    void release(int x, int y, InputContext inputContext) override;
     void cancel() override;
 };
 

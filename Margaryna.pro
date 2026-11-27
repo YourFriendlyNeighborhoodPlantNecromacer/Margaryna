@@ -16,6 +16,7 @@ SOURCES += \
     qtUtility/point/point.cpp \
     tools/ToolFunctions.cpp \
     tools/draw/BrushTool.cpp \
+    tools/draw/EraserTool.cpp \
     tools/fill/BucketTool.cpp \
     tools/shape/CircleOvalTool.cpp \
     tools/shape/CurvedLineTool.cpp \
@@ -39,6 +40,7 @@ HEADERS += \
     MyWindow.h \
     tools/Tool.h \
     tools/draw/BrushTool.h \
+    tools/draw/EraserTool.h \
     tools/fill/BucketTool.h \
     tools/shape/CircleOvalTool.h \
     tools/shape/CurvedLineTool.h \

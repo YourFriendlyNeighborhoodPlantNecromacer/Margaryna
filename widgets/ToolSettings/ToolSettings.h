@@ -24,6 +24,10 @@ private:
     LabeledSlider* primaryColorAlphaPicker;
     QLabel* primaryColorPreview;
 
+    QWidget* eraserAlphaWidget;
+    QHBoxLayout* eraserAlphaLayout;
+    LabeledSlider* eraserAlphaPicker;
+
     QWidget* secondaryColorWidget;
     QHBoxLayout* secondaryColorSliderBoxLayout;
     LabeledSlider* secondaryColorRedPicker;
@@ -64,9 +68,11 @@ public:
 
     void hideAllWidgets();
     void showPenSettings();
+    void showEraserSettings();
     void showLineSettings();
     void showBucketSettings();
     void showCircleOvalSettings();
+    void showCurvedLineSettings();
 };
 
 #endif // TOOLSETTINGS_H

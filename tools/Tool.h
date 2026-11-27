@@ -6,7 +6,7 @@
 #include <QMouseEvent>
 #include <qtUtility/inputContext/InputContext.h>
 
-enum TOOL{
+enum struct TOOL{
     NotSet,
     //Shape
     Line,
@@ -17,6 +17,7 @@ enum TOOL{
     Polygon,
     //Drawing
     Pen,
+    EraserTool,
     Brush,
     //Fill
     Bucket,
@@ -34,10 +35,11 @@ public:
 
     Tool() = default;
     virtual ~Tool() = default;
-    virtual void press(int x, int y, InputContext alternative = InputContext()) = 0;
-    virtual void move(int x, int y, InputContext alternative = InputContext()) = 0;
-    virtual void release(int x, int y, InputContext alternative = InputContext()) = 0;
+    virtual void press(int x, int y, InputContext inputContext = InputContext()) = 0;
+    virtual void move(int x, int y, InputContext inputContext = InputContext()) = 0;
+    virtual void release(int x, int y, InputContext inputContext = InputContext()) = 0;
     virtual void cancel(){}
+    //virtual void confirm(){}
 };
 
 #endif // TOOL_H

@@ -22,8 +22,8 @@ QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_MyWindow_t {
-    QByteArrayData data[17];
-    char stringdata0[198];
+    QByteArrayData data[26];
+    char stringdata0[346];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -44,19 +44,32 @@ QT_MOC_LITERAL(8, 81, 10), // "slot_clean"
 QT_MOC_LITERAL(9, 92, 12), // "slot_getTool"
 QT_MOC_LITERAL(10, 105, 4), // "TOOL"
 QT_MOC_LITERAL(11, 110, 12), // "selectedTool"
-QT_MOC_LITERAL(12, 123, 15), // "mousePressEvent"
-QT_MOC_LITERAL(13, 139, 12), // "QMouseEvent*"
-QT_MOC_LITERAL(14, 152, 14), // "mouseMoveEvent"
-QT_MOC_LITERAL(15, 167, 17), // "mouseReleaseEvent"
-QT_MOC_LITERAL(16, 185, 12) // "reenableTool"
+QT_MOC_LITERAL(12, 123, 18), // "slot_layerSelected"
+QT_MOC_LITERAL(13, 142, 5), // "index"
+QT_MOC_LITERAL(14, 148, 13), // "slot_addLayer"
+QT_MOC_LITERAL(15, 162, 16), // "slot_removeLayer"
+QT_MOC_LITERAL(16, 179, 16), // "slot_moveLayerUp"
+QT_MOC_LITERAL(17, 196, 18), // "slot_moveLayerDown"
+QT_MOC_LITERAL(18, 215, 20), // "slot_changeLayerMode"
+QT_MOC_LITERAL(19, 236, 23), // "slot_changeLayerOpacity"
+QT_MOC_LITERAL(20, 260, 10), // "newOpacity"
+QT_MOC_LITERAL(21, 271, 15), // "mousePressEvent"
+QT_MOC_LITERAL(22, 287, 12), // "QMouseEvent*"
+QT_MOC_LITERAL(23, 300, 14), // "mouseMoveEvent"
+QT_MOC_LITERAL(24, 315, 17), // "mouseReleaseEvent"
+QT_MOC_LITERAL(25, 333, 12) // "reenableTool"
 
     },
     "MyWindow\0paintEvent\0\0QPaintEvent*\0"
     "keyPressEvent\0QKeyEvent*\0event\0"
     "keyReleaseEvent\0slot_clean\0slot_getTool\0"
-    "TOOL\0selectedTool\0mousePressEvent\0"
-    "QMouseEvent*\0mouseMoveEvent\0"
-    "mouseReleaseEvent\0reenableTool"
+    "TOOL\0selectedTool\0slot_layerSelected\0"
+    "index\0slot_addLayer\0slot_removeLayer\0"
+    "slot_moveLayerUp\0slot_moveLayerDown\0"
+    "slot_changeLayerMode\0slot_changeLayerOpacity\0"
+    "newOpacity\0mousePressEvent\0QMouseEvent*\0"
+    "mouseMoveEvent\0mouseReleaseEvent\0"
+    "reenableTool"
 };
 #undef QT_MOC_LITERAL
 
@@ -66,7 +79,7 @@ static const uint qt_meta_data_MyWindow[] = {
        8,       // revision
        0,       // classname
        0,    0, // classinfo
-       9,   14, // methods
+      16,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -74,15 +87,22 @@ static const uint qt_meta_data_MyWindow[] = {
        0,       // signalCount
 
  // slots: name, argc, parameters, tag, flags
-       1,    1,   59,    2, 0x08 /* Private */,
-       4,    1,   62,    2, 0x08 /* Private */,
-       7,    1,   65,    2, 0x08 /* Private */,
-       8,    0,   68,    2, 0x08 /* Private */,
-       9,    1,   69,    2, 0x08 /* Private */,
-      12,    1,   72,    2, 0x08 /* Private */,
-      14,    1,   75,    2, 0x08 /* Private */,
-      15,    1,   78,    2, 0x08 /* Private */,
-      16,    0,   81,    2, 0x08 /* Private */,
+       1,    1,   94,    2, 0x08 /* Private */,
+       4,    1,   97,    2, 0x08 /* Private */,
+       7,    1,  100,    2, 0x08 /* Private */,
+       8,    0,  103,    2, 0x08 /* Private */,
+       9,    1,  104,    2, 0x08 /* Private */,
+      12,    1,  107,    2, 0x08 /* Private */,
+      14,    1,  110,    2, 0x08 /* Private */,
+      15,    1,  113,    2, 0x08 /* Private */,
+      16,    1,  116,    2, 0x08 /* Private */,
+      17,    1,  119,    2, 0x08 /* Private */,
+      18,    1,  122,    2, 0x08 /* Private */,
+      19,    1,  125,    2, 0x08 /* Private */,
+      21,    1,  128,    2, 0x08 /* Private */,
+      23,    1,  131,    2, 0x08 /* Private */,
+      24,    1,  134,    2, 0x08 /* Private */,
+      25,    0,  137,    2, 0x08 /* Private */,
 
  // slots: parameters
     QMetaType::Void, 0x80000000 | 3,    2,
@@ -90,9 +110,16 @@ static const uint qt_meta_data_MyWindow[] = {
     QMetaType::Void, 0x80000000 | 5,    6,
     QMetaType::Void,
     QMetaType::Void, 0x80000000 | 10,   11,
-    QMetaType::Void, 0x80000000 | 13,    6,
-    QMetaType::Void, 0x80000000 | 13,    6,
-    QMetaType::Void, 0x80000000 | 13,    6,
+    QMetaType::Void, QMetaType::Int,   13,
+    QMetaType::Void, QMetaType::Int,   13,
+    QMetaType::Void, QMetaType::Int,   13,
+    QMetaType::Void, QMetaType::Int,   13,
+    QMetaType::Void, QMetaType::Int,   13,
+    QMetaType::Void, QMetaType::Int,   13,
+    QMetaType::Void, QMetaType::Int,   20,
+    QMetaType::Void, 0x80000000 | 22,    6,
+    QMetaType::Void, 0x80000000 | 22,    6,
+    QMetaType::Void, 0x80000000 | 22,    6,
     QMetaType::Void,
 
        0        // eod
@@ -109,10 +136,17 @@ void MyWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, vo
         case 2: _t->keyReleaseEvent((*reinterpret_cast< QKeyEvent*(*)>(_a[1]))); break;
         case 3: _t->slot_clean(); break;
         case 4: _t->slot_getTool((*reinterpret_cast< TOOL(*)>(_a[1]))); break;
-        case 5: _t->mousePressEvent((*reinterpret_cast< QMouseEvent*(*)>(_a[1]))); break;
-        case 6: _t->mouseMoveEvent((*reinterpret_cast< QMouseEvent*(*)>(_a[1]))); break;
-        case 7: _t->mouseReleaseEvent((*reinterpret_cast< QMouseEvent*(*)>(_a[1]))); break;
-        case 8: _t->reenableTool(); break;
+        case 5: _t->slot_layerSelected((*reinterpret_cast< int(*)>(_a[1]))); break;
+        case 6: _t->slot_addLayer((*reinterpret_cast< int(*)>(_a[1]))); break;
+        case 7: _t->slot_removeLayer((*reinterpret_cast< int(*)>(_a[1]))); break;
+        case 8: _t->slot_moveLayerUp((*reinterpret_cast< int(*)>(_a[1]))); break;
+        case 9: _t->slot_moveLayerDown((*reinterpret_cast< int(*)>(_a[1]))); break;
+        case 10: _t->slot_changeLayerMode((*reinterpret_cast< int(*)>(_a[1]))); break;
+        case 11: _t->slot_changeLayerOpacity((*reinterpret_cast< int(*)>(_a[1]))); break;
+        case 12: _t->mousePressEvent((*reinterpret_cast< QMouseEvent*(*)>(_a[1]))); break;
+        case 13: _t->mouseMoveEvent((*reinterpret_cast< QMouseEvent*(*)>(_a[1]))); break;
+        case 14: _t->mouseReleaseEvent((*reinterpret_cast< QMouseEvent*(*)>(_a[1]))); break;
+        case 15: _t->reenableTool(); break;
         default: ;
         }
     }
@@ -147,13 +181,13 @@ int MyWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 9)
+        if (_id < 16)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 9;
+        _id -= 16;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 9)
+        if (_id < 16)
             *reinterpret_cast<int*>(_a[0]) = -1;
-        _id -= 9;
+        _id -= 16;
     }
     return _id;
 }

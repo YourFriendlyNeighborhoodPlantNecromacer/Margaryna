@@ -7,7 +7,7 @@
 ToolTab::ToolTab(QWidget* parent) : QGroupBox(parent){
     std::vector<std::vector<std::pair<QString, TOOL>>> dic(5);//Przeraszam za to, czym to się stanie.
     dic[0] = {std::pair("Line", TOOL::Line), std::pair("CurvedLine", TOOL::CurvedLine), std::pair("CircleOval", TOOL::CircleOval), std::pair("Square", TOOL::SquareRectangle), std::pair("Equalsided Polygon", TOOL::EqualsidedPolygon), std::pair("Polygon", TOOL::Polygon)};
-    dic[1] = {std::pair("Pen", TOOL::Pen), std::pair("Brush", TOOL::Brush)};
+    dic[1] = {std::pair("Pen", TOOL::Pen), std::pair("Brush", TOOL::Brush), std::pair("Eraser", TOOL::EraserTool)};
     dic[2] = {std::pair("bucket", TOOL::Bucket)};
     dic[3] = {std::pair("Lasso", TOOL::Lasso)};
     dic[4] = {std::pair("Blackhole", TOOL::Blackhole)};

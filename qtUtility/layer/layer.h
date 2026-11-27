@@ -2,9 +2,11 @@
 #define LAYER_H
 #include <QImage>
 #include "qtUtility/point/point.h"
+#include <map>
 #include <memory>
+#include <vector>
 
-enum LAYERMODE{
+enum struct LAYERMODE{
     Normal,
     Add,
     Subtract,
@@ -13,21 +15,22 @@ enum LAYERMODE{
     Color
 };
 
-enum TOOLPOINTS{
+enum struct TOOLPOINTS{
     CurvedLine,
+    Polynomialm,
     Blackhole
 };
 
 class layer
 {
 public:
-    QImage* img;
-    LAYERMODE currentMode;
-    int opacity;
+    QImage img;
+    LAYERMODE currentMode = LAYERMODE::Normal;
+    int opacity = 255;
     std::unique_ptr<std::map<TOOLPOINTS, std::vector<Point>>> toolPoints;
 
+    layer() = default;
     layer(int width, int height);
-    ~layer();
 };
 
 #endif // LAYER_H
