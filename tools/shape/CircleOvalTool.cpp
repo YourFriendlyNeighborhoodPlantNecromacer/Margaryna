@@ -19,7 +19,13 @@ void CircleOvalTool::press(int x, int y, InputContext inputContext){
     endingX=x;
     endingY=y;
     toolPreviewLayer.img.fill(Qt::transparent);
-    drawCircle(toolPreviewLayer, primaryColor, startingX, startingY, getDistance(startingX, startingY, endingX, endingY), lineThickness);
+    if(inputContext.leftClick){
+        if(inputContext.shiftMode){
+            drawElipse(toolPreviewLayer, primaryColor, startingX, startingY, endingX, endingY, lineThickness);
+        }else{
+            drawCircle(toolPreviewLayer, primaryColor, startingX, startingY, getDistance(startingX, startingY, endingX, endingY), lineThickness);
+        }
+    }
     std::cout << "pressed" << std::endl;
 }
 
@@ -27,9 +33,10 @@ void CircleOvalTool::move(int x, int y, InputContext inputContext){
     endingX=x;
     endingY=y;
     toolPreviewLayer.img.fill(Qt::transparent);
-    if(inputContext.alternativeMode)std::cout << "Drawing Elipse" << std::endl;
+    if(inputContext.shiftMode){
+        drawElipse(toolPreviewLayer, primaryColor, startingX, startingY, endingX, endingY, lineThickness);
+    }
     else {
-        std::cout << "Drawing circle" << std::endl;
         drawCircle(toolPreviewLayer, primaryColor, startingX, startingY, getDistance(startingX, startingY, endingX, endingY), lineThickness);
     }
 }
@@ -38,12 +45,17 @@ void CircleOvalTool::release(int x, int y, InputContext inputContext){
     endingX=x;
     endingY=y;
     toolPreviewLayer.img.fill(Qt::transparent);
-    drawCircle(pendingLayer, primaryColor, startingX, startingY, getDistance(startingX, startingY, endingX, endingY), lineThickness);
+
+    if(inputContext.shiftMode){
+        drawElipse(pendingLayer, primaryColor, startingX, startingY, endingX, endingY, lineThickness);
+    } else {
+        drawCircle(pendingLayer, primaryColor, startingX, startingY, getDistance(startingX, startingY, endingX, endingY), lineThickness);
+    }
     floodFill(pendingLayer, pendingLayer, secondaryColor, startingX, startingY);
     applyLayer(selectedLayer, pendingLayer);
     pendingLayer.img.fill(Qt::transparent);
 }
 
 void CircleOvalTool::cancel(){
-    std::cout << "SHAKIRA" << std::endl;
+    //std::cout << "SHAKIRA" << std::endl;
 }

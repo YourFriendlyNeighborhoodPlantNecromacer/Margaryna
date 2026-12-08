@@ -11,6 +11,8 @@ enum struct LINETYPE{
 
 #include <QColor>
 #include "qtUtility/layer/layer.h"
+#include "qtUtility/point/point.h"
+#include "qtUtility/line/line.h"
 
 
 bool isInBounds(layer& targetLayer, int x, int y);
@@ -63,11 +65,23 @@ int cursorOffset(int offset, int coordinate);
 
 double getDistance(int Ax, int Ay, int Bx, int By);
 double getDistanceSquared(int Ax, int Ay, int Bx, int By);
+double squaredDistanceToSegment(double x, double y, const Point& start, const Point& end);
 
 void drawCircle(layer& targetLayer, QColor color, int cx, int cy, double radius, int thickness);
+void drawElipse(layer& currentLayer, QColor color, double cx, double cy, double ex, double ey, int thickness);
 
 void applyLayer(layer& paintedLayer, layer& sourcesLayer);
 void eraseLayer(layer& targetLayer, layer& eraserMask);
 
+bool isOnRightSideOfLine(int Ax, int Ay, int Bx, int By, int Px, int Py);
+
+void movePointTo(Point p, int destinationX, int destinationY);
+
+Point nearestCanvasPixelToOutOfBoudnsLocation(Point outOfBoundsPoint, layer& sourcesLayer);
+
+void Scanline(std::vector<Line>& lines, layer& sourceLayer, QColor color);
+
+void BezjersLine(std::vector<Point>& Points, layer& currentLayer, QColor color);
+void BezjersLineSegment(std::vector<Point>& Points, layer& currentLayer, QColor color);
 void LineTypeDebug(LINETYPE t);
 #endif // TOOLFUNCTIONS_H

@@ -305,29 +305,63 @@ double getDistanceSquared(int Ax, int Ay, int Bx, int By){
     return (Ax-Bx)*(Ax-Bx)+(Ay-By)*(Ay-By);
 }
 
+double squaredDistanceToSegment(double x, double y, const Point& start, const Point& end){
+    const double deltaX = end.x - start.x;
+    const double deltaY = end.y - start.y;
+    const double segmentLengthSquared = deltaX * deltaX + deltaY * deltaY;
+    if(segmentLengthSquared == 0) return (x - start.x) * (x - start.x) + (y - start.y) * (y - start.y);
+
+    double projection = ((x - start.x) * deltaX + (y - start.y) * deltaY) / segmentLengthSquared;
+    if(projection < 0) projection = 0;
+    else if(projection > 1) projection = 1;
+
+    const double closestX = start.x + projection * deltaX;
+    const double closestY = start.y + projection * deltaY;
+    return (x - closestX) * (x - closestX) + (y - closestY) * (y - closestY);
+}
+
 void drawCircle(layer& currentLayer, QColor color, int cx, int cy, double radius, int thickness){
-    if(!isInBounds(currentLayer, cx, cy))return;
+    //if(!isInBounds(currentLayer, cx, cy))return;
     double PI = 3.14;
     if(radius==0)safeStamp(currentLayer, color, thickness, cx, cy);
-    int stampX1;
-    int stampX2;
-    int stampY;
-    std::cout << radius << std::endl;
-    for(int x=0; x<radius; x++){
-        stampX1=round(sin(x/(radius)*PI)*radius)+cx;
-        stampX2=round(sin(-x/(radius)*PI)*radius)+cx;
-        stampY=round(cos(x/(radius)*PI)*radius)+cy;
-
-        safeStamp(currentLayer, color, thickness, stampX1, stampY); //
-        safeStamp(currentLayer, color, thickness, stampX2, stampY);
-        //safeStamp(currentLayer, color, thickness, round(sin(-x/(radius)*PI)*radius)+cx, round(cos(x/(radius)*PI)*radius)+cy);  // Bottom left
-        //safeStamp(currentLayer, color, thickness, round(sin(x/(radius)*PI)*radius)+cx, -round(cos(x/(radius)*PI)*radius)+cy);
-        //safeStamp(currentLayer, color, thickness, round(sin(-x/(radius)*PI)*radius)+cx, -round(cos(x/(radius)*PI)*radius)+cy);
-
-        //replace with 4 sets of 2 functions
+    int d = radius/pow(2, 0.5);
+    int pos;
+    for(int i=0; i<=d; i++){
+        pos=pow(radius*radius-i*i, 0.5);
+        safeStamp(currentLayer, color, thickness, i+cx, pos+cy);
+        safeStamp(currentLayer, color, thickness, -i+cx, pos+cy);
+        safeStamp(currentLayer, color, thickness, i+cx, -pos+cy);
+        safeStamp(currentLayer, color, thickness, -i+cx, -pos+cy);
+        safeStamp(currentLayer, color, thickness, pos+cx, i+cy);
+        safeStamp(currentLayer, color, thickness, -pos+cx, i+cy);
+        safeStamp(currentLayer, color, thickness, pos+cx, -i+cy);
+        safeStamp(currentLayer, color, thickness, -pos+cx, -i+cy);
     }
 }
 
+void drawElipse(layer& currentLayer, QColor color, double cx, double cy, double ex, double ey, int thickness){
+    double radius = getDistance(cx, cy, ex, ey);
+    double PI = 3.14;
+    if(radius==0)safeStamp(currentLayer, color, thickness, cx, cy);
+    double a = (cy==ey ? 1 : abs((cx-ex)/(cy-ey)));
+    double b = (cx==ex ? 1 : abs((cy-ey)/(cx-ex)));
+    double currentPos = pow(radius*radius, 0.5);
+    double nextPos;
+    //Main loop for drawing ellipse
+    const int steps = static_cast<int>(radius) + (static_cast<int>(radius) < radius ? 1 : 0);
+    for(int i=1; i<=steps; i++){
+        const double xPos = i < radius ? i : radius;
+        nextPos=pow(radius*radius-xPos*xPos, 0.5);
+        safeDrawLineBetween(currentLayer, color, thickness, (i-1)*a+cx, currentPos*b+cy, xPos*a+cx, nextPos*b+cy);
+        safeDrawLineBetween(currentLayer, color, thickness, -(i-1)*a+cx, currentPos*b+cy, -xPos*a+cx, nextPos*b+cy);
+        safeDrawLineBetween(currentLayer, color, thickness, (i-1)*a+cx, -currentPos*b+cy, xPos*a+cx, -nextPos*b+cy);
+        safeDrawLineBetween(currentLayer, color, thickness, -(i-1)*a+cx, -currentPos*b+cy, -xPos*a+cx, -nextPos*b+cy);
+        currentPos = nextPos;
+    }
+    //Connecting gaps between upper and lower half of ellipse
+    safeDrawLineBetween(currentLayer, color, thickness, radius*a+cx, 0*b+cy, radius*a+cx, 0*b+cy);
+    safeDrawLineBetween(currentLayer, color, thickness, -radius*a+cx, 0*b+cy, -radius*a+cx, 0*b+cy);    
+}
 
 void LineTypeDebug(LINETYPE t){
     std::cout << "Line type:";
@@ -338,3 +372,45 @@ void LineTypeDebug(LINETYPE t){
     if(t==LINETYPE::STEEP) std::cout << "STEEP" << std::endl;
 }
 
+void movePointTo(Point p, int destinationX, int destinationY){
+    p.x = destinationX;
+    p.y = destinationY;
+}
+
+Point nearestCanvasPixelToOutOfBoudnsLocation(Point outOfBoundsPoint, layer& sourcesLayer){
+    int x = outOfBoundsPoint.x;
+    int y = outOfBoundsPoint.y;
+    if(x>sourcesLayer.img.width()-1){
+        x = sourcesLayer.img.width()-1;
+    } else if (x<0) {
+        x = 0;
+    }
+    if(y>sourcesLayer.img.height()-1){
+        y=sourcesLayer.img.height()-1;
+    } else if (y<0){
+        y = 0;
+    }
+    return Point(x, y);
+}
+
+
+void Scanline(std::vector<Line>& lines, layer& currentLayer, QColor color){
+
+}
+
+
+void BezjersLine(std::vector<Point>& points, layer& currentLayer, QColor color){
+    std::vector<Point> segmentPoints;
+    int i=0;
+    for(;points.size()<i;i+=3){
+        for(int j=0; j<4;j++)segmentPoints[j]=points[i+j];
+        BezjersLineSegment(segmentPoints, currentLayer, color);
+    }
+    for(int j=0; j<points.size()-i;j++)segmentPoints[j]=points[i+j];
+    //finishing touch, with mother's love
+    BezjersLineSegment(segmentPoints, currentLayer, color);
+}
+
+void BezjersLineSegment(std::vector<Point>& Points, layer& currentLayer, QColor color){
+
+}

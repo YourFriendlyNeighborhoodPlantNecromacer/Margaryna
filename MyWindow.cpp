@@ -15,6 +15,7 @@
 #include <iostream>
 #include "qtUtility/layer/layer.h"
 #include "qtUtility/inputContext/InputContext.h"
+#include "tools/shape/PolygonTool.h"
 
 MyWindow::MyWindow(QWidget *parent) : QWidget(parent), layerTab(this)
 {
@@ -106,22 +107,22 @@ void MyWindow::clean(){
 
 
 void MyWindow::mousePressEvent(QMouseEvent *event){
-    std::cout << "MyWindow::mousePressEvent" << std::endl;
+    inputContext = analizeInput(event);
     if(!getTool())return;
-    std::cout << "Tool exists" << std::endl;
-    currentTool->press(cursorOffset(-startX, event->x()), cursorOffset(-startY, event->y()), analizeInput(event));
+    currentTool->press(cursorOffset(-startX, event->x()), cursorOffset(-startY, event->y()), inputContext);
     update();
 }
 
 void MyWindow::mouseMoveEvent(QMouseEvent *event){
+    inputContext = analizeInput(event);
     if(!getTool())return;
-    currentTool->move(cursorOffset(-startX, event->x()), cursorOffset(-startY, event->y()), analizeInput(event));
+    currentTool->move(cursorOffset(-startX, event->x()), cursorOffset(-startY, event->y()), inputContext);
     update();
 }
 
 void MyWindow::mouseReleaseEvent(QMouseEvent *event){
     if(!getTool())return;
-    currentTool->release(cursorOffset(-startX, event->x()), cursorOffset(-startY, event->y()), analizeInput(event));
+    currentTool->release(cursorOffset(-startX, event->x()), cursorOffset(-startY, event->y()), inputContext);
     currentTool.reset();
     update();
 }
@@ -245,7 +246,10 @@ void MyWindow::reenableTool(){
         toolSettings->showCircleOvalSettings();
     }else if(lastSelectedTool==TOOL::CurvedLine){
         currentTool = std::make_unique<CurvedLineTool>(layers[activeLayerIndex], toolAlphaLayer, toolPreviewLayer, toolSettings->getPrimaryColor(), toolSettings->getSecondaryColor(), toolSettings->getRadius(), (*layers[activeLayerIndex].toolPoints)[TOOLPOINTS::CurvedLine]);
-        toolSettings->showCircleOvalSettings();
+        toolSettings->showCurvedLineSettings();
+    }else if(lastSelectedTool==TOOL::Polygon){
+        currentTool = std::make_unique<PolygonTool>(layers[activeLayerIndex], toolAlphaLayer, toolPreviewLayer, toolSettings->getPrimaryColor(), toolSettings->getSecondaryColor(), toolSettings->getRadius(), (*layers[activeLayerIndex].toolPoints)[TOOLPOINTS::CurvedLine]);
+        toolSettings->showPolygonSettings();
     }
 }
 
@@ -271,6 +275,6 @@ InputContext MyWindow::analizeInput(QMouseEvent* event){
     bool shiftMode = (event->modifiers() & Qt::ShiftModifier) != 0;
     bool controlMode = (event->modifiers() & Qt::ControlModifier) != 0;
     //SHIFT and CTRL work too
-    std::cout << leftClick << rightClick << alternativeMode << shiftMode << controlMode << std::endl;
+    //std::cout << leftClick << rightClick << alternativeMode << shiftMode << controlMode << std::endl;
     return InputContext(leftClick, rightClick, alternativeMode, shiftMode, controlMode);
 }

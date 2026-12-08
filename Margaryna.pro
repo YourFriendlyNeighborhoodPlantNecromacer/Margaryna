@@ -13,6 +13,7 @@ SOURCES += \
     main.cpp \
     qtUtility/inputContext/InputContext.cpp \
     qtUtility/layer/layer.cpp \
+    qtUtility/line/line.cpp \
     qtUtility/point/point.cpp \
     tools/ToolFunctions.cpp \
     tools/draw/BrushTool.cpp \
@@ -35,6 +36,7 @@ SOURCES += \
 HEADERS += \
     qtUtility/inputContext/InputContext.h \
     qtUtility/layer/layer.h \
+    qtUtility/line/line.h \
     qtUtility/point/point.h \
     tools/ToolFunctions.h \
     MyWindow.h \

@@ -12,7 +12,8 @@ enum struct LAYERMODE{
     Subtract,
     Multiply,
     Divide,
-    Color
+    Color,
+    Difference
 };
 
 enum struct TOOLPOINTS{
@@ -23,6 +24,8 @@ enum struct TOOLPOINTS{
 
 class layer
 {
+private:
+
 public:
     QImage img;
     LAYERMODE currentMode = LAYERMODE::Normal;
@@ -31,6 +34,16 @@ public:
 
     layer() = default;
     layer(int width, int height);
+
+    void changeMode(LAYERMODE newMode);
+    void setPixel(QColor color, int x, int y);
+    void setPixel(QColor color, Point pixel);
+    void safeSetPixel(QColor color, int x, int y);
+    void safeSetPixel(QColor color, Point pixel);
+    void getPixel(int x, int y);
+    void getPixel(Point pixel);
+    void safeGetPixel(int x, int y);
+    void safeGetPixel(Point pixel);
 };
 
 #endif // LAYER_H

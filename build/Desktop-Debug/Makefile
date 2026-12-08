@@ -56,6 +56,7 @@ SOURCES       = ../../MyWindow.cpp \
 		../../main.cpp \
 		../../qtUtility/inputContext/InputContext.cpp \
 		../../qtUtility/layer/layer.cpp \
+		../../qtUtility/line/line.cpp \
 		../../qtUtility/point/point.cpp \
 		../../tools/ToolFunctions.cpp \
 		../../tools/draw/BrushTool.cpp \
@@ -84,6 +85,7 @@ OBJECTS       = MyWindow.o \
 		main.o \
 		InputContext.o \
 		layer.o \
+		line.o \
 		point.o \
 		ToolFunctions.o \
 		BrushTool.o \
@@ -190,6 +192,7 @@ DIST          = ../../roadmap \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/lex.prf \
 		../../../../Margaryna.pro ../../qtUtility/inputContext/InputContext.h \
 		../../qtUtility/layer/layer.h \
+		../../qtUtility/line/line.h \
 		../../qtUtility/point/point.h \
 		../../tools/ToolFunctions.h \
 		../../MyWindow.h \
@@ -213,6 +216,7 @@ DIST          = ../../roadmap \
 		../../main.cpp \
 		../../qtUtility/inputContext/InputContext.cpp \
 		../../qtUtility/layer/layer.cpp \
+		../../qtUtility/line/line.cpp \
 		../../qtUtility/point/point.cpp \
 		../../tools/ToolFunctions.cpp \
 		../../tools/draw/BrushTool.cpp \
@@ -416,8 +420,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../qtUtility/inputContext/InputContext.h ../../qtUtility/layer/layer.h ../../qtUtility/point/point.h ../../tools/ToolFunctions.h ../../MyWindow.h ../../tools/Tool.h ../../tools/draw/BrushTool.h ../../tools/draw/EraserTool.h ../../tools/fill/BucketTool.h ../../tools/shape/CircleOvalTool.h ../../tools/shape/CurvedLineTool.h ../../tools/shape/EqualsidedPolygonTool.h ../../tools/shape/LineTool.h ../../tools/draw/PenTool.h ../../tools/shape/PolygonTool.h ../../tools/shape/SquareRectangleTool.h ../../widgets/AppSettings/AppSettings.h ../../widgets/LabeledSlider/LabeledSlider.h ../../widgets/LayerTab/LayerTab.h ../../widgets/ToolSettings/ToolSettings.h ../../widgets/ToolTab/ToolTab.h ../../widgets/ToolsetButton/ToolsetButton.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../MyWindow.cpp ../../main.cpp ../../qtUtility/inputContext/InputContext.cpp ../../qtUtility/layer/layer.cpp ../../qtUtility/point/point.cpp ../../tools/ToolFunctions.cpp ../../tools/draw/BrushTool.cpp ../../tools/draw/EraserTool.cpp ../../tools/fill/BucketTool.cpp ../../tools/shape/CircleOvalTool.cpp ../../tools/shape/CurvedLineTool.cpp ../../tools/shape/EqualsidedPolygonTool.cpp ../../tools/shape/LineTool.cpp ../../tools/draw/PenTool.cpp ../../tools/shape/PolygonTool.cpp ../../tools/shape/SquareRectangleTool.cpp ../../widgets/AppSettings/AppSettings.cpp ../../widgets/LabeledSlider/LabeledSlider.cpp ../../widgets/LayerTab/LayerTab.cpp ../../widgets/ToolSettings/ToolSettings.cpp ../../widgets/ToolTab/ToolTab.cpp ../../widgets/ToolsetButton/ToolsetButton.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../qtUtility/inputContext/InputContext.h ../../qtUtility/layer/layer.h ../../qtUtility/line/line.h ../../qtUtility/point/point.h ../../tools/ToolFunctions.h ../../MyWindow.h ../../tools/Tool.h ../../tools/draw/BrushTool.h ../../tools/draw/EraserTool.h ../../tools/fill/BucketTool.h ../../tools/shape/CircleOvalTool.h ../../tools/shape/CurvedLineTool.h ../../tools/shape/EqualsidedPolygonTool.h ../../tools/shape/LineTool.h ../../tools/draw/PenTool.h ../../tools/shape/PolygonTool.h ../../tools/shape/SquareRectangleTool.h ../../widgets/AppSettings/AppSettings.h ../../widgets/LabeledSlider/LabeledSlider.h ../../widgets/LayerTab/LayerTab.h ../../widgets/ToolSettings/ToolSettings.h ../../widgets/ToolTab/ToolTab.h ../../widgets/ToolsetButton/ToolsetButton.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../MyWindow.cpp ../../main.cpp ../../qtUtility/inputContext/InputContext.cpp ../../qtUtility/layer/layer.cpp ../../qtUtility/line/line.cpp ../../qtUtility/point/point.cpp ../../tools/ToolFunctions.cpp ../../tools/draw/BrushTool.cpp ../../tools/draw/EraserTool.cpp ../../tools/fill/BucketTool.cpp ../../tools/shape/CircleOvalTool.cpp ../../tools/shape/CurvedLineTool.cpp ../../tools/shape/EqualsidedPolygonTool.cpp ../../tools/shape/LineTool.cpp ../../tools/draw/PenTool.cpp ../../tools/shape/PolygonTool.cpp ../../tools/shape/SquareRectangleTool.cpp ../../widgets/AppSettings/AppSettings.cpp ../../widgets/LabeledSlider/LabeledSlider.cpp ../../widgets/LayerTab/LayerTab.cpp ../../widgets/ToolSettings/ToolSettings.cpp ../../widgets/ToolTab/ToolTab.cpp ../../widgets/ToolsetButton/ToolsetButton.cpp $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -536,7 +540,8 @@ MyWindow.o: ../../MyWindow.cpp ../../MyWindow.h \
 		../../tools/draw/PenTool.h \
 		../../tools/draw/EraserTool.h \
 		../../tools/shape/CircleOvalTool.h \
-		../../tools/shape/CurvedLineTool.h
+		../../tools/shape/CurvedLineTool.h \
+		../../tools/shape/PolygonTool.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o MyWindow.o ../../MyWindow.cpp
 
 main.o: ../../main.cpp ../../MyWindow.h \
@@ -558,6 +563,10 @@ InputContext.o: ../../qtUtility/inputContext/InputContext.cpp ../../qtUtility/in
 layer.o: ../../qtUtility/layer/layer.cpp ../../qtUtility/layer/layer.h \
 		../../qtUtility/point/point.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o layer.o ../../qtUtility/layer/layer.cpp
+
+line.o: ../../qtUtility/line/line.cpp ../../qtUtility/line/line.h \
+		../../qtUtility/point/point.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o line.o ../../qtUtility/line/line.cpp
 
 point.o: ../../qtUtility/point/point.cpp ../../qtUtility/point/point.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o point.o ../../qtUtility/point/point.cpp
@@ -601,7 +610,8 @@ CurvedLineTool.o: ../../tools/shape/CurvedLineTool.cpp ../../tools/shape/CurvedL
 		../../tools/Tool.h \
 		../../qtUtility/inputContext/InputContext.h \
 		../../qtUtility/layer/layer.h \
-		../../qtUtility/point/point.h
+		../../qtUtility/point/point.h \
+		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o CurvedLineTool.o ../../tools/shape/CurvedLineTool.cpp
 
 EqualsidedPolygonTool.o: ../../tools/shape/EqualsidedPolygonTool.cpp 
@@ -623,7 +633,12 @@ PenTool.o: ../../tools/draw/PenTool.cpp ../../tools/draw/PenTool.h \
 		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o PenTool.o ../../tools/draw/PenTool.cpp
 
-PolygonTool.o: ../../tools/shape/PolygonTool.cpp 
+PolygonTool.o: ../../tools/shape/PolygonTool.cpp ../../tools/shape/PolygonTool.h \
+		../../tools/Tool.h \
+		../../qtUtility/inputContext/InputContext.h \
+		../../qtUtility/layer/layer.h \
+		../../qtUtility/point/point.h \
+		../../tools/ToolFunctions.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o PolygonTool.o ../../tools/shape/PolygonTool.cpp
 
 SquareRectangleTool.o: ../../tools/shape/SquareRectangleTool.cpp ../../tools/shape/LineTool.h \

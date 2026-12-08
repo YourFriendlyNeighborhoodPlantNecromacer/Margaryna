@@ -53,6 +53,15 @@ private slots:
         QCOMPARE(target.img.pixelColor(0, 0).alpha(), 127);
         QCOMPARE(eraserMask.img.pixelColor(0, 0).alpha(), 0);
     }
+    void ellipseConnectsUpperAndLowerHalvesForFractionalRadius()
+    {
+        layer target(100, 100);
+        const QColor color(Qt::black);
+
+        drawElipse(target, color, 40, 40, 44, 47, 1);
+
+        QCOMPARE(target.img.pixelColor(44, 41), color);
+    }
 };
 
 QTEST_APPLESS_MAIN(ToolFunctionsTest)

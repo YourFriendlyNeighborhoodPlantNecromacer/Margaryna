@@ -172,11 +172,11 @@ void ToolSettings::showCurvedLineSettings(){
     radiusWidget->show();
 }
 
-//FIll
-void ToolSettings::showBucketSettings(){
+void ToolSettings::showPolygonSettings(){
     hideAllWidgets();
     primaryColorWidget->show();
-    fillWidget->show();
+    secondaryColorWidget->show();
+    radiusWidget->show();
 }
 
 void ToolSettings::showCircleOvalSettings(){
@@ -184,6 +184,14 @@ void ToolSettings::showCircleOvalSettings(){
     primaryColorWidget->show();
     secondaryColorWidget->show();
     radiusWidget->show();
+}
+
+
+//FIll
+void ToolSettings::showBucketSettings(){
+    hideAllWidgets();
+    primaryColorWidget->show();
+    fillWidget->show();
 }
 
 

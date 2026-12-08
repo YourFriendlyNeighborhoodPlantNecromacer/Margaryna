@@ -73,6 +73,7 @@ public:
     void showBucketSettings();
     void showCircleOvalSettings();
     void showCurvedLineSettings();
+    void showPolygonSettings();
 };
 
 #endif // TOOLSETTINGS_H
